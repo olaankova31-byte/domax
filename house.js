@@ -15,17 +15,15 @@ mainMenu?.addEventListener('click', event => {
   menuToggle?.setAttribute('aria-label', 'Открыть меню');
 });
 
-document.addEventListener('DOMContentLoaded', () => {
-  const gallery = document.querySelector('.productPage__sliderMain');
-  const slides = [...(gallery?.querySelectorAll('.productPage__sliderMainItem') ?? [])];
-  const thumbs = [...document.querySelectorAll('.productPage__sliderNavItem')];
-  if (!slides.length || gallery.classList.contains('slick-initialized')) return;
+const gallery = document.querySelector('.productPage__sliderMain');
+const slides = [...gallery.querySelectorAll('.productPage__sliderMainItem')];
+const thumbs = [...document.querySelectorAll('.productPage__sliderNavItem')];
 
-  slides[0].classList.add('is-fallback-active');
-  thumbs.forEach((thumb, index) => {
-    thumb.addEventListener('click', () => {
-      slides.forEach((slide, slideIndex) => slide.classList.toggle('is-fallback-active', slideIndex === index));
-      thumbs.forEach((item, thumbIndex) => item.classList.toggle('active', thumbIndex === index));
-    });
+thumbs.forEach((thumb, index) => {
+  thumb.addEventListener('click', () => {
+    if (gallery.classList.contains('slick-initialized')) return;
+
+    slides.forEach((slide, slideIndex) => slide.classList.toggle('is-fallback-active', slideIndex === index));
+    thumbs.forEach((item, thumbIndex) => item.classList.toggle('is-fallback-active', thumbIndex === index));
   });
 });
