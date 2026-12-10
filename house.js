@@ -27,3 +27,19 @@ thumbs.forEach((thumb, index) => {
     thumbs.forEach((item, thumbIndex) => item.classList.toggle('is-fallback-active', thumbIndex === index));
   });
 });
+
+document.querySelectorAll('.service-option-toggle').forEach(button => {
+  const card = button.closest('.productPageExpand__accordionItem');
+  const label = button.lastElementChild;
+
+  const syncSelection = () => {
+    const selected = card.classList.contains('active');
+    label.textContent = selected ? 'Добавлено' : 'Добавить';
+    button.setAttribute('aria-pressed', String(selected));
+    button.setAttribute('aria-label', `${label.textContent}: ${card.dataset.title}`);
+    button.title = selected ? 'Убрать услугу из расчёта' : '';
+  };
+
+  syncSelection();
+  new MutationObserver(syncSelection).observe(card, { attributes: true, attributeFilter: ['class'] });
+});

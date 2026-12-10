@@ -1,10 +1,81 @@
+.house-intro {
+  background: #faf4ee url("assets/vinnovka-background.jpg") center top / cover no-repeat;
+}
 .house-header {
   height: auto;
   min-height: 0;
   padding: 0;
-  background: var(--navy);
+  background: none;
 }
-.house-header .hero-navigation { padding-bottom: 16px; }
+.house-intro .productPage {
+  padding-top: clamp(16px, 1vw, 20px);
+  background: none;
+}
+.house-intro .productPage > .container {
+  --content: 1458px;
+  max-width: none;
+}
+.house-intro .productPage__header {
+  gap: clamp(12px, .82vw, 15px);
+  margin-bottom: clamp(26px, 2.6vw, 46px);
+}
+.house-intro .productPage__title {
+  font-size: clamp(30px, 3.05vw, 54px);
+  font-weight: 600;
+}
+.house-intro .productPage__sliderMainItem { max-width: none; }
+
+@media (max-width: 950px) {
+  .house-header { background: var(--navy); }
+}
+
+@media (min-width: 951px) {
+  .house-header .hero-utility-inner, .house-header .hero-navigation {
+    width: calc(100vw - 2 * clamp(18px, 1.85vw, 36px));
+  }
+  .house-header .hero-utility-inner {
+    min-height: clamp(36px, 2.3vw, 41px);
+    padding-inline: 12px;
+  }
+  .house-header .hero-utility .announcement, .house-header .hero-utility-address {
+    font-size: clamp(12px, 1.02vw, 18px);
+  }
+  .house-header .hero-navigation {
+    min-height: clamp(60px, 4.1vw, 74px);
+    margin-top: clamp(8px, .56vw, 10px);
+    padding-left: clamp(15px, 2.11vw, 38px);
+    border-radius: clamp(15px, 1.2vw, 22px);
+    background: #061d39;
+  }
+  .house-header .hero-navigation .brand {
+    gap: clamp(8px, 1.12vw, 18px);
+    padding-right: clamp(0px, calc(3.4vw - 35px), 24px);
+  }
+  .house-header .brand img { width: clamp(80px, 7.65vw, 136px); }
+  .house-header .desktop-brand-caption { font-size: clamp(11px, 1.1vw, 19px); }
+  .house-header .main-menu {
+    padding-inline: clamp(8px, calc(4.05vw - 30px), 42px);
+    font-size: clamp(12px, 1.12vw, 20px);
+    font-weight: 400;
+  }
+  .house-header .masthead-contact > a { font-size: clamp(12px, 1.12vw, 20px); }
+  .house-header .callback {
+    min-height: clamp(38px, 2.6vw, 46px);
+    color: #061d39;
+    font-weight: 500;
+  }
+}
+
+@media (min-width: 992px) {
+  .house-intro .productPage__container {
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    gap: clamp(24px, 2.1vw, 37px);
+  }
+}
+
+@media (min-width: 1260px) {
+  .house-intro .productPage__container { grid-template-columns: minmax(0, 1.79fr) minmax(0, 1fr); }
+}
 
 .productPage__slider { min-width: 0; }
 
@@ -34,3 +105,40 @@
 @media (max-width: 575px) {
   .productPage__sliderNav:not(.slick-initialized) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
+
+.service-options .productPageExpand__accordionItem {
+  min-width: 0;
+  padding: clamp(14px, 1.25vw, 24px);
+  border: 1px solid transparent;
+  border-radius: 10px;
+}
+.service-options .productPageExpand__accordionItem.active {
+  border-color: #729bc0;
+  background: #eaf3fc;
+}
+.service-options .productPageExpand__accordionItemBtn {
+  min-height: 0;
+  margin-bottom: 14px;
+  padding: 0;
+  background: transparent;
+  color: #0057b8;
+  font-size: 14px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.service-options .productPageExpand__accordionItemBtn:hover { color: var(--navy); }
+.service-option-toggle {
+  width: 100%;
+  gap: 7px;
+  padding: 9px 6px;
+  border-radius: 7px;
+  font-size: 15px;
+  font-weight: 600;
+}
+.service-option-toggle [aria-hidden]::before { content: "+"; }
+.service-option-toggle[aria-pressed="true"] {
+  border-color: #729bc0;
+  background: #d6e8fa;
+  color: var(--navy);
+}
+.service-option-toggle[aria-pressed="true"] [aria-hidden]::before { content: "✓"; }

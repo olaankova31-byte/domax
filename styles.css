@@ -181,6 +181,86 @@ section[id] { scroll-margin-top: 24px; }
 .quiz-invite .button { width: 100%; min-height: 42px; font-size: 15px; }
 .invite-close { position: absolute; top: 6px; right: 7px; padding: 7px; background: transparent; }
 
+.hero-reviews {
+  position: absolute;
+  right: var(--gutter);
+  bottom: 76px;
+  display: flex;
+  align-items: center;
+  gap: 1.14em;
+  padding: .93em 1em .93em 1.21em;
+  border-radius: 14px;
+  background: #fffffff2;
+  color: #141e35;
+  box-shadow: 0 4px 12px #111b3140;
+  font-size: 14px;
+  font-weight: 600;
+}
+.hero-reviews-heading, .hero-reviews-sources, .hero-reviews-sources a { display: flex; align-items: center; }
+.hero-reviews-heading { gap: .93em; }
+.hero-reviews-heading h2 {
+  padding-left: .72em;
+  border-left: 1px solid #b6c0cd;
+  font-size: 1.29em;
+  line-height: 1.78;
+  white-space: nowrap;
+}
+.hero-reviews-icon {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 2.07em;
+  height: 1.86em;
+  border: 2px solid var(--navy);
+  border-radius: 50%;
+  color: var(--navy);
+}
+.hero-reviews-icon::after {
+  position: absolute;
+  bottom: -3px;
+  left: -1px;
+  width: 8px;
+  height: 7px;
+  transform: skew(-25deg, -22deg);
+  border-bottom: 2px solid;
+  border-left: 2px solid;
+  background: #fafbfc;
+  content: "";
+}
+.hero-reviews-icon span { width: 3px; height: 3px; border-radius: 50%; background: currentColor; box-shadow: -5px 0, 5px 0; }
+.hero-reviews-sources { gap: .93em; }
+.hero-reviews-sources a { gap: .43em; min-height: 2.57em; white-space: nowrap; }
+.hero-reviews-sources a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.hero-reviews-sources img { width: 1.71em; height: 1.71em; }
+.hero-reviews-yandex {
+  display: grid;
+  place-items: center;
+  width: 1.41em;
+  height: 1.41em;
+  border-radius: 50%;
+  background: #fc3f1d;
+  color: #fff;
+  font-size: 1.21em;
+  line-height: 1;
+}
+.hero-reviews-action {
+  gap: .71em;
+  min-height: 2.43em;
+  padding: .43em .93em;
+  border-radius: 7px;
+  background: #3b4f6e;
+  font-size: inherit;
+  white-space: nowrap;
+}
+.hero-reviews-action::after {
+  width: 7px;
+  height: 7px;
+  transform: rotate(45deg);
+  border-top: 2px solid;
+  border-right: 2px solid;
+  content: "";
+}
+
 .benefits { position: relative; z-index: 1; margin-top: -60px; padding-bottom: 150px; }
 .benefits-grid { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; max-width: 1040px; margin-left: auto; }
 .benefits-decoration { position: absolute; top: 100px; left: -100px; z-index: -1; }
@@ -620,6 +700,8 @@ section[id] { scroll-margin-top: 24px; }
 
 @media (max-width: 950px) {
   .hero { height: 850px; background-position: 47% top; }
+  .hero--home { height: 960px; }
+  .hero-reviews { font-size: 13px; }
   .masthead-address { font-size: 16px; }
   .masthead-contact > a { font-size: 21px; }
   .callback { min-width: 0; min-height: 44px; font-size: 16px; }
@@ -686,6 +768,7 @@ section[id] { scroll-margin-top: 24px; }
   .announcement img:first-child { width: 15px; height: 15px; }
   .announcement img:last-child { width: 4px; height: auto; }
   .hero { height: auto; min-height: 690px; padding-bottom: 86px; background-position: 47% top; }
+  .hero--home { height: auto; }
   .masthead { grid-template-columns: auto 1fr auto; align-items: center; gap: 11px; padding-top: 19px; }
   .masthead-address { display: none; }
   .brand img { width: clamp(93px, 25vw, 136px); }
@@ -707,6 +790,20 @@ section[id] { scroll-margin-top: 24px; }
   .quiz-invite h2 { font-size: 21px; }
   .quiz-invite p { font-size: 12px; }
   .quiz-invite .button { min-height: 38px; }
+  .hero-reviews {
+    position: static;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    width: min(440px, calc(100% - 2 * var(--gutter)));
+    margin: 16px auto 0;
+    padding: 12px;
+    gap: 8px 12px;
+    font-size: 13px;
+  }
+  .hero-reviews-heading { gap: 8px; }
+  .hero-reviews-heading h2 { padding-left: 8px; font-size: 16px; }
+  .hero-reviews-sources { gap: 10px; }
+  .hero-reviews-action { width: 100%; min-height: 40px; }
   .benefits { margin-top: -56px; padding-bottom: 66px; }
   .benefits-grid { grid-template-columns: 1fr; gap: 8px; }
   .benefits-decoration { display: none; }
@@ -830,6 +927,11 @@ section[id] { scroll-margin-top: 24px; }
     padding-bottom: clamp(76px, 10svh, 112px);
     background-image: linear-gradient(90deg, #111b31d9, #111b319e 29%, #111b3140 54%, transparent 83%), url("assets/hero-winter.png");
     background-position: center 52%;
+  }
+  .hero-reviews {
+    right: clamp(18px, 2.5vw, 46px);
+    bottom: clamp(23px, 5.5svh, 49px);
+    font-size: clamp(14px, .95vw, 16.5px);
   }
   .hero-utility { display: block; background: #fff; color: #141c35; }
   .hero-utility-inner, .hero-navigation {
