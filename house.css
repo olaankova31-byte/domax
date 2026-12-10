@@ -1,0 +1,9 @@
+.house-header {
+  height: auto;
+  min-height: 0;
+  padding-bottom: 0;
+  background: var(--navy);
+}
+.house-header .hero-navigation { padding-bottom: 16px; }
+.productPage__sliderMain:not(.slick-initialized) > .productPage__sliderMainItem { display: none; }
+.productPage__sliderMain:not(.slick-initialized) > .productPage__sliderMainItem.is-fallback-active { display: block; }
