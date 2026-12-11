@@ -1,20 +1,3 @@
-const menuToggle = document.querySelector('.menu-toggle');
-const mainMenu = document.querySelector('#main-menu');
-
-menuToggle?.addEventListener('click', () => {
-  const open = menuToggle.getAttribute('aria-expanded') !== 'true';
-  menuToggle.setAttribute('aria-expanded', String(open));
-  menuToggle.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню');
-  mainMenu?.classList.toggle('is-open', open);
-});
-
-mainMenu?.addEventListener('click', event => {
-  if (!event.target.closest('a')) return;
-  mainMenu.classList.remove('is-open');
-  menuToggle?.setAttribute('aria-expanded', 'false');
-  menuToggle?.setAttribute('aria-label', 'Открыть меню');
-});
-
 const gallery = document.querySelector('.productPage__sliderMain');
 const slides = [...gallery.querySelectorAll('.productPage__sliderMainItem')];
 const thumbs = [...document.querySelectorAll('.productPage__sliderNavItem')];
@@ -43,3 +26,29 @@ document.querySelectorAll('.service-option-toggle').forEach(button => {
   syncSelection();
   new MutationObserver(syncSelection).observe(card, { attributes: true, attributeFilter: ['class'] });
 });
+
+const deliveryOptions = document.querySelector('.productPageExpand__deliveryContent');
+const deliveryNote = document.querySelector('.productPageExpand__asideDeliveryText');
+const deliveryRemove = document.querySelector('.productPageExpand__asideDeliveryRemove');
+
+function updateDeliverySelection() {
+  const selected = deliveryOptions.querySelector('input:checked');
+  const hasDelivery = selected?.dataset.calc === 'percent' || Number(selected?.dataset.price) > 0;
+  const needsEstimate = selected && selected.value !== 'samara' && !hasDelivery;
+  deliveryNote.textContent = needsEstimate ? 'доставка рассчитывается индивидуально' :
+    hasDelivery ? 'с учётом доставки материалов' : 'без учёта доставки материалов';
+  deliveryRemove.hidden = !hasDelivery;
+}
+
+deliveryOptions.addEventListener('change', updateDeliverySelection);
+deliveryRemove.addEventListener('click', () => {
+  const selected = deliveryOptions.querySelector('input:checked');
+  if (!selected) return;
+
+  selected.checked = false;
+  selected.dispatchEvent(new Event('change', { bubbles: true }));
+  selected.focus({ preventScroll: true });
+});
+
+updateDeliverySelection();
+window.addEventListener('pageshow', updateDeliverySelection);

@@ -15,6 +15,7 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@6.1/dist/fancybox/fancybox.css">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="house.css">
+  <script src="menu.js" defer></script>
 </head>
 <body class="house-page" id="top">
 <div class="house-intro">
@@ -41,7 +42,7 @@
             <a href="tel:+79272900202"><span class="masthead-phone-icon" aria-hidden="true">☎︎</span>+7 927 29 00 202</a>
             <a class="button button--light callback" href="tel:+79272900202">Заказать звонок</a>
           </div>
-          <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-menu" aria-label="Открыть меню"><span></span></button>
+          <div class="menu-toggle-slot"><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-menu" aria-label="Открыть меню"><span></span></button></div>
         </div>
         <nav id="main-menu" class="main-menu" aria-label="Главная навигация">
           <a href="index.html#projects">Проекты</a><a href="index.html#services">Услуги</a><a href="index.html#built">Построено</a><a href="index.html#tour">Экскурсия</a><a href="index.html#mortgage">Ипотека</a><a href="index.html#company">Компания</a><a href="index.html#contacts">Контакты</a>
@@ -1590,15 +1591,15 @@ window.PROJECT_DATA = {"id":478,"area":120,"floors":"1_5","roof_type":"trehskat"
                                         <div class="productPageExpand__asideDeliveryItemTotal js-aside-delivery-price">0 ₽</div>
                                         <button
                                             type="button"
-                                            class="productPageExpand__asideDeliveryRemove js-aside-delivery-remove"
+                                            class="productPageExpand__asideDeliveryRemove"
                                             aria-label="Убрать доставку"
                                             title="Убрать доставку"
                                             hidden
-                                        ></button>
+                                        ><span aria-hidden="true">×</span></button>
                                     </div>
                                 </div>
                                 <div class="productPageExpand__asideDeliveryType js-aside-delivery-title"></div>
-                                <div class="productPageExpand__asideDeliveryText js-aside-delivery-note">без учёта доставки материалов</div>
+                                <div class="productPageExpand__asideDeliveryText" role="status">без учёта доставки материалов</div>
                             </div>
     
                             <!-- Итог -->

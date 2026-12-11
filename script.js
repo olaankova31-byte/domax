@@ -1,22 +1,3 @@
-const menuToggle = document.querySelector('.menu-toggle');
-const mainMenu = document.querySelector('#main-menu');
-
-function setMenuOpen(open) {
-  mainMenu.classList.toggle('is-open', open);
-  menuToggle.setAttribute('aria-expanded', String(open));
-  menuToggle.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню');
-}
-
-menuToggle.addEventListener('click', () => setMenuOpen(!mainMenu.classList.contains('is-open')));
-mainMenu.addEventListener('click', event => {
-  if (event.target.closest('a')) setMenuOpen(false);
-});
-document.addEventListener('keydown', event => {
-  if (event.key === 'Escape' && mainMenu.classList.contains('is-open')) {
-    setMenuOpen(false);
-    menuToggle.focus();
-  }
-});
 document.querySelector('.invite-close').addEventListener('click', () => {
   document.querySelector('.quiz-invite').hidden = true;
   document.querySelector('.callback').focus({ preventScroll: true });
