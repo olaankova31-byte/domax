@@ -36,7 +36,7 @@ body {
   background: #fff;
   line-height: 1.45;
 }
-body:has(dialog[open]) { overflow: hidden; }
+body:has(dialog:modal) { overflow: hidden; }
 main { overflow: clip; }
 h1, h2, h3, p, ul, figure { margin: 0; }
 ul { padding: 0; list-style: none; }
@@ -171,18 +171,19 @@ section[id] { scroll-margin-top: 24px; }
 .hero-copy h1 > span { display: block; font-size: clamp(28px, 3.25vw, 46px); line-height: 1.15; letter-spacing: -.014em; }
 .hero-copy > p { padding-top: 19px; font-size: 26px; font-weight: 700; line-height: 1.1; letter-spacing: .03em; min-width: 135px; }
 .quiz-invite {
-  position: absolute;
-  top: 599px;
-  right: 0;
-  width: 310px;
-  min-height: 212px;
-  padding: 21px;
+  position: fixed;
+  z-index: 20;
+  inset: auto var(--quiz-edge) var(--quiz-edge) auto;
+  width: min(292px, calc(100vw - 2 * var(--quiz-edge)));
+  padding: 18px 20px;
   border: 1px solid var(--line);
   border-radius: 6px;
   color: var(--navy);
   background: #fff;
   box-shadow: 0 8px 12px #0a1f3b3d;
 }
+.home-page { --quiz-edge: clamp(12px, 1.65vw, 26px); }
+.home-page:has(.dialog--quiz[open]) .quiz-invite { visibility: hidden; }
 .quiz-invite h2 { font-size: 24px; line-height: 1.25; font-weight: 600; }
 .quiz-invite p { margin: 10px 0 13px; color: #4f5f72; font-size: 14px; line-height: 1.55; }
 .quiz-invite .button { width: 100%; min-height: 42px; font-size: 15px; }
@@ -602,12 +603,19 @@ section[id] { scroll-margin-top: 24px; }
 .dialog::backdrop { background: #08162980; }
 .dialog--project { width: min(670px, calc(100% - 28px)); }
 .dialog--quiz {
-  width: min(880px, calc(100% - 28px));
-  padding: clamp(18px, 4vw, 38px);
+  position: fixed;
+  z-index: 21;
+  inset: auto var(--quiz-edge) var(--quiz-edge) auto;
+  width: min(540px, calc(100% - 2 * var(--quiz-edge)));
+  max-height: calc(100dvh - 2 * var(--quiz-edge));
+  margin: 0;
+  padding: clamp(18px, 3vw, 28px);
   overflow-x: hidden;
+  overflow-wrap: anywhere;
+  box-shadow: 0 8px 24px #0a1f3b3d;
 }
 .dialog--quiz .dialog-close-form { z-index: 1; }
-.dialog--quiz h2 { margin-top: 10px; text-wrap: balance; }
+.dialog--quiz h2 { margin-top: 10px; padding-right: 28px; font-size: clamp(22px, 3.2vw, 30px); text-wrap: balance; }
 .dialog--proposal { width: min(790px, calc(100% - 28px)); padding: clamp(22px, 4vw, 36px); }
 .dialog--proposal .proposal-header { padding-right: 42px; margin-bottom: 22px; }
 .dialog--proposal .proposal-header h2 { margin: 0; font-size: clamp(25px, 4vw, 35px); line-height: 1.16; }
@@ -787,7 +795,6 @@ section[id] { scroll-margin-top: 24px; }
   .hero-copy h1 > span { font-size: clamp(22px, 3.8vw, 33px); }
   .hero-copy > p { font-size: 19px; min-width: 0; }
   .hero-frame { width: 236px; height: auto; }
-  .quiz-invite { top: 530px; }
   .benefits { padding-bottom: 95px; }
   .benefit { padding: 27px 20px; min-height: 192px; }
   .benefit h2 { font-size: 20px; }
@@ -1135,18 +1142,6 @@ section[id] { scroll-margin-top: 24px; }
   .hero-copy h1 > span { margin-top: 3.66px; font-size: clamp(22px, 2.426vw, 35px); }
   .hero-copy > p { position: relative; padding-top: 11px; font-size: clamp(15px, 1.208vw, 17.4px); }
   .hero-copy > p br { display: none; }
-  .quiz-invite {
-    grid-column: 2;
-    grid-row: 2;
-    align-self: center;
-    position: relative;
-    top: auto;
-    right: auto;
-    width: 100%;
-    min-height: 0;
-    margin-top: 66px;
-    padding: 18px 20px;
-  }
   .benefits { margin-top: 0; padding-top: clamp(24px, 3vw, 48px); }
 }
 
@@ -1175,6 +1170,23 @@ section[id] { scroll-margin-top: 24px; }
   .hero--home .hero-utility,
   .hero--home .masthead-contact,
   .hero--home .quiz-invite { display: none; }
+  .hero--home .quiz-invite.is-past-hero {
+    display: flex;
+    gap: 5px;
+    align-items: center;
+    bottom: calc(var(--mobile-projects-height) + 10px);
+    width: auto;
+    padding: 4px;
+  }
+  .quiz-invite.is-past-hero :is(h2, p) { display: none; }
+  .quiz-invite.is-past-hero .button { width: auto; padding-inline: 12px; }
+  .quiz-invite.is-past-hero .invite-close { position: static; order: 1; }
+  .dialog--quiz {
+    bottom: calc(var(--mobile-projects-height) + 10px);
+    max-height: min(65dvh, calc(100dvh - var(--mobile-header-height) - var(--mobile-projects-height) - 24px));
+    padding: 16px;
+  }
+  .mobile-menu-open :is(.quiz-invite.is-past-hero, .dialog--quiz) { visibility: hidden; }
   .hero--home .mobile-quiz-button { display: inline-flex; margin-top: 8px; }
   .hero--home .hero-navigation {
     position: fixed;

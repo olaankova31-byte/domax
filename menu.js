@@ -25,7 +25,7 @@ projectsBar?.addEventListener('click', event => {
 });
 document.querySelector('.hero--home .brand')?.addEventListener('click', () => setMenuOpen(false));
 document.addEventListener('keydown', event => {
-  if (event.key === 'Escape' && mainMenu.classList.contains('is-open') && !document.querySelector('dialog[open]')) {
+  if (event.key === 'Escape' && mainMenu.classList.contains('is-open') && !document.querySelector('dialog:modal')) {
     setMenuOpen(false);
     menuToggle.focus({ preventScroll: true });
   }

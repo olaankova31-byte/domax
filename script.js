@@ -1,7 +1,21 @@
-document.querySelector('.invite-close')?.addEventListener('click', () => {
-  document.querySelector('.quiz-invite').hidden = true;
-  document.querySelector('.callback').focus({ preventScroll: true });
-});
+const quizInvite = document.querySelector('.quiz-invite');
+const mobileQuizTrigger = document.querySelector('.mobile-quiz-button');
+
+if (quizInvite && mobileQuizTrigger) {
+  quizInvite.querySelector('.invite-close').addEventListener('click', () => {
+    quizInvite.hidden = true;
+    const fallback = mobileQuizTrigger.getClientRects().length
+      ? document.querySelector('.mobile-projects-bar .button')
+      : document.querySelector('.callback');
+    fallback.focus({ preventScroll: true });
+  });
+
+  // On mobile, show the compact launcher only after the hero button scrolls offscreen.
+  const observer = new IntersectionObserver(([entry]) => {
+    quizInvite.classList.toggle('is-past-hero', entry.boundingClientRect.bottom < entry.rootBounds.top);
+  }, { rootMargin: '-64px 0px 0px' });
+  observer.observe(mobileQuizTrigger);
+}
 
 const filters = document.querySelector('#project-filters');
 const projectCards = [...document.querySelectorAll('.project')];
@@ -111,11 +125,17 @@ function dialogHeading(kicker, title, description = '') {
 
 function renderDialog(markup, variant = '') {
   clearTimeout(quizAdvanceTimer);
+  const isModal = variant !== 'quiz';
+  if (dialog.open && dialog.matches(':modal') !== isModal) dialog.close();
+
   dialog.classList.toggle('dialog--project', variant === 'project');
   dialog.classList.toggle('dialog--proposal', variant === 'proposal');
   dialog.classList.toggle('dialog--quiz', variant === 'quiz');
   dialogContent.innerHTML = markup;
-  if (!dialog.open) dialog.showModal();
+  if (!dialog.open) {
+    if (isModal) dialog.showModal();
+    else dialog.show();
+  }
   dialog.scrollTop = 0;
   dialog.querySelector('#dialog-title').focus({ preventScroll: true });
 }
@@ -369,6 +389,13 @@ dialog.addEventListener('click', event => {
   const bounds = dialog.getBoundingClientRect();
   if (event.clientX < bounds.left || event.clientX > bounds.right
       || event.clientY < bounds.top || event.clientY > bounds.bottom) {
+    dialog.close();
+  }
+});
+
+dialog.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && dialog.classList.contains('dialog--quiz')) {
+    event.preventDefault();
     dialog.close();
   }
 });
