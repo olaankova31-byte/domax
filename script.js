@@ -2,6 +2,22 @@ const quizInvite = document.querySelector('.quiz-invite');
 const mobileQuizTrigger = document.querySelector('.mobile-quiz-button');
 
 if (quizInvite && mobileQuizTrigger) {
+  const revealInvite = () => {
+    // Let the first screen settle before drawing attention to the quiz.
+    setTimeout(() => document.body.classList.add('quiz-ready'), 1400);
+  };
+  const intro = document.querySelector('#loader');
+  if (intro) {
+    const introObserver = new MutationObserver(() => {
+      if (intro.isConnected) return;
+      introObserver.disconnect();
+      revealInvite();
+    });
+    introObserver.observe(document.body, { childList: true });
+  } else {
+    revealInvite();
+  }
+
   quizInvite.querySelector('.invite-close').addEventListener('click', () => {
     quizInvite.hidden = true;
     const fallback = mobileQuizTrigger.getClientRects().length
@@ -72,16 +88,17 @@ const quizSteps = [
   {
     title: 'У вас уже есть участок?',
     choices: [
-      { label: 'Да, участок есть', visual: 'plot-ready' },
-      { label: 'Нет, ищу участок', visual: 'plot-search' },
+      { label: 'Да, участок есть' },
+      { label: 'Нет, ищу участок' },
     ],
   },
   {
     title: 'Сколько этажей вы хотели бы?',
+    widePhotos: true,
     choices: [
       { label: '1 этаж', image: 'assets/project-sloboda.png' },
       { label: '2 этажа', image: 'assets/project-kozelki.png' },
-      { label: '3 этажа', visual: 'three-floors' },
+      { label: '3 этажа', image: 'quiz-three-storey.webp' },
     ],
   },
   {
@@ -153,7 +170,7 @@ function showQuiz(step, direction = 'forward') {
   const progress = `<progress class="quiz-progress" value="${step + 1}" max="${total}" aria-label="Прогресс квиза"></progress>`;
 
   if (step < quizSteps.length) {
-    const { title, choices } = quizSteps[step];
+    const { title, choices, widePhotos } = quizSteps[step];
     const options = choices.map(({ label, image, visual }, index) => `
       <label class="quiz-option">
         <input type="radio" name="answer" value="${index}" required ${quizAnswers[step] === String(index) ? 'checked' : ''}>
@@ -166,7 +183,7 @@ function showQuiz(step, direction = 'forward') {
     renderQuiz(`
       ${dialogHeading(heading, title)}
       <form data-quiz-question="${step}">
-        <fieldset class="quiz-options" data-count="${choices.length}" aria-labelledby="dialog-title">${options}</fieldset>
+        <fieldset class="quiz-options${widePhotos ? ' quiz-options--floors' : ''}" data-count="${choices.length}" aria-labelledby="dialog-title">${options}</fieldset>
         ${progress}
         <div class="quiz-actions">${back}<button class="button" type="submit">Далее</button></div>
       </form>
