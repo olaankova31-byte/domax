@@ -52,14 +52,40 @@ const dialogContent = document.querySelector('#dialog-content');
 const quizAnswers = [];
 
 let quizContact = {};
+let quizAdvanceTimer;
 
 const quizSteps = [
-  { title: 'У вас уже есть участок?', choices: ['Да', 'Нет'] },
-  { title: 'Сколько этажей вы хотели бы?', choices: ['1 этаж', '2 этажа', '3 этажа'] },
-  { title: 'Какая площадь дома вам подходит?', choices: ['До 200 м²', '200–400 м²', 'Более 400 м²'] },
+  {
+    title: 'У вас уже есть участок?',
+    choices: [
+      { label: 'Да, участок есть', visual: 'plot-ready' },
+      { label: 'Нет, ищу участок', visual: 'plot-search' },
+    ],
+  },
+  {
+    title: 'Сколько этажей вы хотели бы?',
+    choices: [
+      { label: '1 этаж', image: 'assets/project-sloboda.png' },
+      { label: '2 этажа', image: 'assets/project-kozelki.png' },
+      { label: '3 этажа', visual: 'three-floors' },
+    ],
+  },
+  {
+    title: 'Какая площадь дома вам подходит?',
+    choices: [
+      { label: 'До 200 м²', visual: 'plan-small' },
+      { label: '200–400 м²', visual: 'plan-medium' },
+      { label: 'Более 400 м²', visual: 'plan-large' },
+    ],
+  },
   {
     title: 'Какой бюджет вы планируете на строительство дома?',
-    choices: ['До 10 млн ₽', '10–15 млн ₽', '15–20 млн ₽', 'Более 20 млн ₽'],
+    choices: [
+      { label: 'До 10 млн ₽' },
+      { label: '10–15 млн ₽' },
+      { label: '15–20 млн ₽' },
+      { label: 'Более 20 млн ₽' },
+    ],
   },
 ];
 
@@ -84,6 +110,7 @@ function dialogHeading(kicker, title, description = '') {
 }
 
 function renderDialog(markup, variant = '') {
+  clearTimeout(quizAdvanceTimer);
   dialog.classList.toggle('dialog--project', variant === 'project');
   dialog.classList.toggle('dialog--proposal', variant === 'proposal');
   dialog.classList.toggle('dialog--quiz', variant === 'quiz');
@@ -93,39 +120,37 @@ function renderDialog(markup, variant = '') {
   dialog.querySelector('#dialog-title').focus({ preventScroll: true });
 }
 
-function showQuizIntro() {
-  renderDialog(`
-    ${dialogHeading('Подбор проекта', 'Рассчитаем стоимость вашего дома',
-      'Ответьте на 4 вопроса, чтобы подобрать подходящие проекты и оценить стоимость строительства.')}
-    <button class="button dialog-return" type="button" data-quiz-step="0">Начать подбор</button>
-  `, 'quiz');
+function renderQuiz(markup, direction) {
+  renderDialog(`<div class="quiz-panel" data-direction="${direction}">${markup}</div>`, 'quiz');
 }
 
-function showQuiz(step) {
+function showQuiz(step, direction = 'forward') {
   const total = quizSteps.length + 1;
   const heading = `Шаг ${step + 1} из ${total}`;
   const back = step > 0
-    ? `<button class="button button--outline" type="button" data-quiz-step="${step - 1}">Назад</button>`
+    ? `<button class="button button--outline" type="button" data-quiz-back="${step - 1}">Назад</button>`
     : '';
   const progress = `<progress class="quiz-progress" value="${step + 1}" max="${total}" aria-label="Прогресс квиза"></progress>`;
 
   if (step < quizSteps.length) {
     const { title, choices } = quizSteps[step];
-    const options = choices.map((choice, index) => `
+    const options = choices.map(({ label, image, visual }, index) => `
       <label class="quiz-option">
         <input type="radio" name="answer" value="${index}" required ${quizAnswers[step] === String(index) ? 'checked' : ''}>
-        <span>${choice}</span>
+        ${image ? `<img class="quiz-option-visual" src="${image}" alt="" width="480" height="381">` : ''}
+        ${visual ? `<span class="quiz-option-visual quiz-visual--${visual}" aria-hidden="true"><span></span></span>` : ''}
+        <span class="quiz-option-label">${label}</span>
       </label>
     `).join('');
 
-    renderDialog(`
+    renderQuiz(`
       ${dialogHeading(heading, title)}
       <form data-quiz-question="${step}">
-        <fieldset class="quiz-options" aria-labelledby="dialog-title">${options}</fieldset>
+        <fieldset class="quiz-options" data-count="${choices.length}" aria-labelledby="dialog-title">${options}</fieldset>
         ${progress}
         <div class="quiz-actions">${back}<button class="button" type="submit">Далее</button></div>
       </form>
-    `, 'quiz');
+    `, direction);
     return;
   }
 
@@ -133,7 +158,7 @@ function showQuiz(step) {
     <input name="email" aria-label="Ваш email" placeholder="Ваш email (необязательно)" type="email" autocomplete="email">
   </div>`);
 
-  renderDialog(`
+  renderQuiz(`
     ${dialogHeading(heading, 'Куда отправить подборку?',
       'Оставьте контакты, чтобы получить подходящие проекты и расчёт стоимости.')}
     <form data-demo-form="Подбор проекта" data-quiz-contact>
@@ -141,7 +166,7 @@ function showQuiz(step) {
       ${progress}
       <div class="quiz-actions">${back}<button class="button" type="submit">Получить подборку</button></div>
     </form>
-  `, 'quiz');
+  `, direction);
 
   const form = dialogContent.querySelector('[data-quiz-contact]');
   for (const name of ['name', 'phone', 'email']) {
@@ -275,7 +300,7 @@ document.addEventListener('click', event => {
   } else if (type === 'quiz') {
     quizAnswers.length = 0;
     quizContact = {};
-    showQuizIntro();
+    showQuiz(0, 'start');
   } else if (type === 'max') {
     renderDialog(`
       ${dialogHeading('КОНТАКТЫ', 'Связаться в MAX', 'Номер телефона компании')}
@@ -287,7 +312,18 @@ document.addEventListener('click', event => {
 });
 
 dialogContent.addEventListener('click', event => {
-  const stepButton = event.target.closest('[data-quiz-step]');
+  const answer = event.target.closest('[data-quiz-question] input[type="radio"]');
+  if (answer) {
+    const form = answer.form;
+    clearTimeout(quizAdvanceTimer);
+    // Let visitors see the selected card before the next question appears.
+    quizAdvanceTimer = setTimeout(() => {
+      if (dialog.open && dialogContent.contains(form)) form.requestSubmit();
+    }, 240);
+    return;
+  }
+
+  const stepButton = event.target.closest('[data-quiz-back]');
   if (!stepButton) return;
 
   const form = stepButton.closest('form');
@@ -296,7 +332,7 @@ dialogContent.addEventListener('click', event => {
   } else if (form?.hasAttribute('data-quiz-question')) {
     quizAnswers[Number(form.dataset.quizQuestion)] = new FormData(form).get('answer');
   }
-  showQuiz(Number(stepButton.dataset.quizStep));
+  showQuiz(Number(stepButton.dataset.quizBack), 'back');
 });
 
 dialogContent.addEventListener('submit', event => {
@@ -338,5 +374,8 @@ dialog.addEventListener('click', event => {
 });
 
 dialog.addEventListener('close', () => {
-  if (!dialog.open) dialogContent.replaceChildren();
+  if (!dialog.open) {
+    clearTimeout(quizAdvanceTimer);
+    dialogContent.replaceChildren();
+  }
 });
