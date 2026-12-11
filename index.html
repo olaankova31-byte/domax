@@ -6,10 +6,41 @@
   <title>ДОМАКС — строительство коттеджей в Самаре</title>
   <meta name="description" content="ДОМАКС проектирует и строит загородные дома под ключ в Самаре и Самарской области.">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="intro.css">
   <script src="menu.js" defer></script>
   <script src="script.js" defer></script>
 </head>
 <body class="home-page" id="top">
+<div id="loader" hidden aria-hidden="true">
+  <svg viewBox="0 0 520 380">
+    <defs><pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V8" stroke="#3d55d6" stroke-width="1.2"/></pattern></defs>
+    <path class="guide" style="animation-delay:0s" d="M20 300H500M96 40V340M424 40V340M260 60V320"/>
+    <path class="ln d" pathLength="1" style="animation-delay:0.1s" d="M40 300H480"/>
+    <path class="hatch" style="animation-delay:0.55s" d="M80 286H440V300H80Z"/>
+    <path class="ln d" pathLength="1" style="animation-delay:0.3s" d="M80 300V286H440V300"/>
+    <path class="fill wall-f" style="animation-delay:1.75s" d="M96 172H424V286H96Z"/>
+    <path class="fill roof-f" style="animation-delay:1.75s" d="M64 188 260 92 456 188Z"/>
+    <path class="ln d" pathLength="1" style="animation-delay:0.5s" d="M96 286V172"/>
+    <path class="ln d" pathLength="1" style="animation-delay:0.55s" d="M424 286V172"/>
+    <path class="ln d" pathLength="1" style="animation-delay:0.85s" d="M64 188 260 92 456 188"/>
+    <path class="ln d thin" pathLength="1" style="animation-delay:1s" d="M96 172H424"/>
+    <path class="fill roof-f" style="animation-delay:1.75s" d="M330 127V100H352V137Z"/>
+    <path class="ln d" pathLength="1" style="animation-delay:1.15s" d="M330 127V100H352V137"/>
+    <path class="fill glass" style="animation-delay:1.85s" d="M128 200h70v50h-70zM322 200h70v50h-70z"/>
+    <path class="fill roof-f" style="animation-delay:1.85s" d="M232 214h56v72h-56z"/>
+    <circle class="fill glass" style="animation-delay:1.85s" cx="260" cy="150" r="12"/>
+    <path class="ln d thin" pathLength="1" style="animation-delay:1.25s" d="M128 200h70v50h-70zM163 200v50"/>
+    <path class="ln d thin" pathLength="1" style="animation-delay:1.32s" d="M322 200h70v50h-70zM357 200v50"/>
+    <path class="ln d thin" pathLength="1" style="animation-delay:1.38s" d="M232 286V214h56v72"/>
+    <circle class="ln d thin" pathLength="1" style="animation-delay:1.42s" cx="260" cy="150" r="12"/>
+    <path class="dim d" pathLength="1" style="animation-delay:1.5s" d="M96 334H424M91 339l10-10M419 339l10-10M96 306V340M424 306V340"/>
+    <path class="dim d" pathLength="1" style="animation-delay:1.58s" d="M476 286V92M471 291l10-10M471 97l10-10M446 92H482M446 286H482"/>
+    <path class="smoke" d="M341 92c-7-7 7-12 0-19"/>
+  </svg>
+  <div class="pct"><span id="pct">0</span>%</div>
+  <div class="bar"><i id="pbar"></i></div>
+</div>
+<script src="intro.js"></script>
   <header class="hero hero--home">
     <div class="hero-utility">
       <div class="hero-utility-inner">
@@ -55,9 +86,8 @@
           <a href="vinnovka.html">Проекты</a>
           <a href="#services">Услуги</a>
           <a href="#built">Построено</a>
-          <a class="desktop-tour-link" href="#tour">Экскурсия</a>
           <a href="#mortgage">Ипотека</a>
-          <a href="#company">Компания</a>
+          <a href="about.html">Компания</a>
           <a href="#contacts">Контакты</a>
           <div class="mobile-menu-contacts mobile-only">
             <p>г. Самара, ул. Максима Горького, 27/2</p>
@@ -76,6 +106,7 @@
         <h1><strong>Строим коттеджи</strong><span>Современные и долговечные<br class="hero-desktop-break"> под ключ<span class="mobile-only"> в Самаре и области</span></span></h1>
         <p class="hero-location">в Самаре<br> и области</p>
         <a class="button mobile-hero-call mobile-only" href="tel:+79272900202">Позвонить&nbsp; +7 927 29 00 202<img src="assets/mobile-hero-call.svg" alt=""></a>
+        <button class="button mobile-quiz-button mobile-only" type="button" data-open="quiz" aria-haspopup="dialog">Подобрать дом</button>
       </div>
 
       <aside class="quiz-invite" aria-labelledby="quiz-invite-title">
@@ -84,7 +115,7 @@
         </button>
         <h2 id="quiz-invite-title">Подберите дом<br> за минуту</h2>
         <p>Ответьте на несколько вопросов — подскажем подходящие проекты.</p>
-        <button class="button" type="button" data-open="quiz">Подобрать дом</button>
+        <button class="button" type="button" data-open="quiz" aria-haspopup="dialog">Подобрать дом</button>
       </aside>
     </div>
 
@@ -93,21 +124,6 @@
       <img width="1496" height="1051" alt="Загородный дом зимой" fetchpriority="high">
     </picture>
 
-    <aside class="hero-reviews" aria-labelledby="hero-reviews-title">
-      <div class="hero-reviews-heading">
-        <span class="hero-reviews-icon" aria-hidden="true"><span></span></span>
-        <h2 id="hero-reviews-title">Отзывы о нас</h2>
-      </div>
-      <div class="hero-reviews-sources">
-        <a href="https://yandex.ru/maps/org/domaks/234502009491/reviews/" target="_blank" rel="noopener">
-          <span class="hero-reviews-yandex" aria-hidden="true">Я</span>Яндекс
-        </a>
-        <a href="https://vk.com/domax_samara" target="_blank" rel="noopener">
-          <img src="assets/vk-reviews.png" width="24" height="24" alt="">ВКонтакте
-        </a>
-      </div>
-      <a class="button hero-reviews-action" href="https://yandex.ru/maps/org/domaks/234502009491/reviews/" target="_blank" rel="noopener">Смотреть отзывы</a>
-    </aside>
   </header>
 
   <div class="mobile-projects-bar mobile-only">
@@ -267,7 +283,7 @@
           </div>
         </div>
         <div class="guarantee-action" id="proposal">
-          <button class="button button--outline" type="button" data-open="proposal" aria-haspopup="dialog">Запросить предложение</button>
+          <button class="button button--primary" type="button" data-open="proposal" aria-haspopup="dialog">Запросить предложение</button>
         </div>
       </div>
     </section>
@@ -341,18 +357,6 @@
       </div>
     </section>
 
-    <section class="tour-invite" id="tour" aria-labelledby="tour-title">
-      <div class="container tour-invite-card">
-        <div class="tour-invite-copy">
-          <p class="tour-invite-kicker"><img src="assets/tour-calendar.svg" width="24" height="24" alt="">Экскурсии</p>
-          <h2 id="tour-title">Запишитесь на экскурсию по объектам ДОМАКС</h2>
-          <p class="tour-invite-description">Покажем построенный дом или объект в работе. Поможем выбрать, что посмотреть, и согласуем время визита.</p>
-          <button class="button" type="button" data-open="tour" aria-haspopup="dialog">Записаться на экскурсию</button>
-        </div>
-        <img class="tour-invite-photo" src="assets/tour-novaya-dubrava.jpg" width="552" height="326" loading="lazy" alt="Дом ДОМАКС в Новой Дубраве">
-      </div>
-    </section>
-
     <section class="modern container" aria-labelledby="modern-title">
       <div class="modern-heading">
         <img loading="lazy" src="assets/modern-heading.png" width="100" height="112" alt="">
@@ -422,7 +426,7 @@
           <a href="#services">Услуги</a>
           <a href="#built">Построено</a>
           <a href="#mortgage">Ипотека</a>
-          <a href="#company">Компания</a>
+          <a href="about.html">Компания</a>
           <a href="#contacts">Контакты</a>
         </nav>
       </div>
@@ -439,42 +443,6 @@
       <p class="footer-notice" id="footer-notice">Сайт носит сугубо информационный характер и не является публичной офертой, определяемой Статьей 437 (2) ГК РФ</p>
     </div>
   </footer>
-
-  <template id="proposal-template">
-    <div class="proposal-header">
-      <h2 id="dialog-title" tabindex="-1">Коммерческое предложение<br> по вашему дому</h2>
-      <p>Свяжемся с вами, уточним детали проекта и подготовим предложение.</p>
-    </div>
-    <p class="proposal-project" hidden>Выбранный проект: <strong></strong></p>
-
-    <form class="proposal-form" method="post">
-      <div class="proposal-fields">
-        <label for="proposal-name">Ваше имя *
-          <input id="proposal-name" name="name" autocomplete="name" placeholder="Введите имя" required>
-        </label>
-        <label for="proposal-phone">Ваш телефон *
-          <input id="proposal-phone" name="phone" type="tel" autocomplete="tel" placeholder="+7 (___) ___-__-__"
-                 pattern="[+0-9\s\(\)\-]{7,24}" title="Введите номер телефона, например +7 (927) 123-45-67" required>
-        </label>
-        <label for="proposal-email">Ваш email
-          <input id="proposal-email" name="email" type="email" autocomplete="email" placeholder="name@example.ru">
-        </label>
-      </div>
-      <div class="proposal-consents">
-        <label><input type="checkbox" name="consent" required>
-          <span>Я даю <a href="https://domax-samara.ru/wp-content/uploads/2025/12/politica-konfidencialnosti.pdf" target="_blank" rel="noopener">согласие на обработку персональных данных</a>. *</span>
-        </label>
-        <label><input type="checkbox" name="news">
-          <span>Я согласен получать новости и специальные предложения (необязательно).</span>
-        </label>
-      </div>
-      <div class="proposal-actions">
-        <button class="button" type="submit">Запросить предложение</button>
-        <span>* Обязательные поля</span>
-      </div>
-      <p class="proposal-status" role="status"></p>
-    </form>
-  </template>
 
   <dialog class="dialog" id="demo-dialog" aria-labelledby="dialog-title">
     <form method="dialog" class="dialog-close-form">

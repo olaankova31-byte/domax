@@ -1,4 +1,4 @@
-document.querySelector('.invite-close').addEventListener('click', () => {
+document.querySelector('.invite-close')?.addEventListener('click', () => {
   document.querySelector('.quiz-invite').hidden = true;
   document.querySelector('.callback').focus({ preventScroll: true });
 });
@@ -35,12 +35,12 @@ function filterProjects() {
   emptyProjects.hidden = matches !== 0;
 }
 
-filters.addEventListener('submit', event => {
+filters?.addEventListener('submit', event => {
   event.preventDefault();
   filterProjects();
 });
-filters.addEventListener('input', filterProjects);
-document.querySelector('.all-projects').addEventListener('click', () => {
+filters?.addEventListener('input', filterProjects);
+document.querySelector('.all-projects')?.addEventListener('click', () => {
   filters.reset();
   filterProjects();
   document.querySelector('#projects').scrollIntoView({ block: 'start' });
@@ -51,16 +51,15 @@ const dialog = document.querySelector('#demo-dialog');
 const dialogContent = document.querySelector('#dialog-content');
 const quizAnswers = [];
 
+let quizContact = {};
+
 const quizSteps = [
+  { title: 'У вас уже есть участок?', choices: ['Да', 'Нет'] },
+  { title: 'Сколько этажей вы хотели бы?', choices: ['1 этаж', '2 этажа', '3 этажа'] },
+  { title: 'Какая площадь дома вам подходит?', choices: ['До 200 м²', '200–400 м²', 'Более 400 м²'] },
   {
-    title: 'У вас есть участок?',
-    description: 'Так мы учтём, насколько вы готовы к строительству.',
-    choices: ['Да, участок уже есть', 'Подбираю участок', 'Пока не решил(а)'],
-  },
-  {
-    title: 'Какая площадь нужна?',
-    description: 'Ориентировочного ответа достаточно.',
-    choices: ['До 100 м²', '100–150 м²', 'Больше 150 м²', 'Пока не определились'],
+    title: 'Какой бюджет вы планируете на строительство дома?',
+    choices: ['До 10 млн ₽', '10–15 млн ₽', '15–20 млн ₽', 'Более 20 млн ₽'],
   },
 ];
 
@@ -87,41 +86,68 @@ function dialogHeading(kicker, title, description = '') {
 function renderDialog(markup, variant = '') {
   dialog.classList.toggle('dialog--project', variant === 'project');
   dialog.classList.toggle('dialog--proposal', variant === 'proposal');
+  dialog.classList.toggle('dialog--quiz', variant === 'quiz');
   dialogContent.innerHTML = markup;
   if (!dialog.open) dialog.showModal();
   dialog.scrollTop = 0;
   dialog.querySelector('#dialog-title').focus({ preventScroll: true });
 }
 
-function showQuiz(step = 0) {
-  const heading = `ПОДОБРАТЬ ДОМ · ${step + 1} ИЗ 3`;
-  const back = `<button class="button button--outline dialog-back" type="button" data-quiz-step="${step - 1}">Назад</button>`;
+function showQuizIntro() {
+  renderDialog(`
+    ${dialogHeading('Подбор проекта', 'Рассчитаем стоимость вашего дома',
+      'Ответьте на 4 вопроса, чтобы подобрать подходящие проекты и оценить стоимость строительства.')}
+    <button class="button dialog-return" type="button" data-quiz-step="0">Начать подбор</button>
+  `, 'quiz');
+}
+
+function showQuiz(step) {
+  const total = quizSteps.length + 1;
+  const heading = `Шаг ${step + 1} из ${total}`;
+  const back = step > 0
+    ? `<button class="button button--outline" type="button" data-quiz-step="${step - 1}">Назад</button>`
+    : '';
+  const progress = `<progress class="quiz-progress" value="${step + 1}" max="${total}" aria-label="Прогресс квиза"></progress>`;
 
   if (step < quizSteps.length) {
-    const { title, description, choices } = quizSteps[step];
+    const { title, choices } = quizSteps[step];
     const options = choices.map((choice, index) => `
-      <button type="button" data-quiz-choice="${index}" data-quiz-step="${step}">
-        ${choice}<span aria-hidden="true">→</span>
-      </button>
+      <label class="quiz-option">
+        <input type="radio" name="answer" value="${index}" required ${quizAnswers[step] === String(index) ? 'checked' : ''}>
+        <span>${choice}</span>
+      </label>
     `).join('');
 
     renderDialog(`
-      ${dialogHeading(heading, title, description)}
-      <div class="dialog-options">${options}</div>
-      ${step > 0 ? back : ''}
-    `);
+      ${dialogHeading(heading, title)}
+      <form data-quiz-question="${step}">
+        <fieldset class="quiz-options" aria-labelledby="dialog-title">${options}</fieldset>
+        ${progress}
+        <div class="quiz-actions">${back}<button class="button" type="submit">Далее</button></div>
+      </form>
+    `, 'quiz');
     return;
   }
 
+  const quizFields = contactFields.replace('</div>', `
+    <input name="email" aria-label="Ваш email" placeholder="Ваш email (необязательно)" type="email" autocomplete="email">
+  </div>`);
+
   renderDialog(`
-    ${dialogHeading(heading, 'Куда отправить подборку?', 'Оставьте имя и телефон для связи.')}
-    <p class="dialog-summary">Участок: ${quizAnswers[0]}<br>Площадь: ${quizAnswers[1]}</p>
-    <form data-demo-form="ПОДОБРАТЬ ДОМ">
-      ${contactFields}
-      <button class="button dialog-submit" type="submit">Получить подборку</button>
+    ${dialogHeading(heading, 'Куда отправить подборку?',
+      'Оставьте контакты, чтобы получить подходящие проекты и расчёт стоимости.')}
+    <form data-demo-form="Подбор проекта" data-quiz-contact>
+      ${quizFields}
+      ${progress}
+      <div class="quiz-actions">${back}<button class="button" type="submit">Получить подборку</button></div>
     </form>
-    ${back}
-  `);
+  `, 'quiz');
+
+  const form = dialogContent.querySelector('[data-quiz-contact]');
+  for (const name of ['name', 'phone', 'email']) {
+    form.elements[name].value = quizContact[name] ?? '';
+  }
+  form.elements.consent.checked = quizContact.consent === 'on';
 }
 
 const contactDialogs = {
@@ -138,19 +164,6 @@ const contactDialogs = {
     fields: `<label class="dialog-file">Файл со сметой <input type="file" name="estimate" required></label>`,
     button: 'Отправить смету',
   },
-  tour: {
-    kicker: 'ЗАПИСЬ НА ЭКСКУРСИЮ',
-    title: 'Экскурсия по объектам',
-    description: 'Выберите, какой объект хотите посмотреть.',
-    fields: `
-      <fieldset class="tour-options">
-        <legend>Выберите объект</legend>
-        <label><input type="radio" name="object" value="finished" required> Построенный дом</label>
-        <label><input type="radio" name="object" value="under-construction"> Строящийся объект</label>
-      </fieldset>
-    `,
-    button: 'Оставить заявку',
-  },
 };
 
 function showContactForm(type) {
@@ -165,10 +178,44 @@ function showContactForm(type) {
   `);
 }
 
-const proposalTemplate = document.querySelector('#proposal-template');
+const proposalTemplate = `
+    <div class="proposal-header">
+      <h2 id="dialog-title" tabindex="-1">Коммерческое предложение<br> по вашему дому</h2>
+      <p>Свяжемся с вами, уточним детали проекта и подготовим предложение.</p>
+    </div>
+    <p class="proposal-project" hidden>Выбранный проект: <strong></strong></p>
+
+    <form class="proposal-form" method="post">
+      <div class="proposal-fields">
+        <label for="proposal-name">Ваше имя *
+          <input id="proposal-name" name="name" autocomplete="name" placeholder="Введите имя" required>
+        </label>
+        <label for="proposal-phone">Ваш телефон *
+          <input id="proposal-phone" name="phone" type="tel" autocomplete="tel" placeholder="+7 (___) ___-__-__"
+                 pattern="[+0-9\\s\\(\\)\\-]{7,24}" title="Введите номер телефона, например +7 (927) 123-45-67" required>
+        </label>
+        <label for="proposal-email">Ваш email
+          <input id="proposal-email" name="email" type="email" autocomplete="email" placeholder="name@example.ru">
+        </label>
+      </div>
+      <div class="proposal-consents">
+        <label><input type="checkbox" name="consent" required>
+          <span>Я даю <a href="https://domax-samara.ru/wp-content/uploads/2025/12/politica-konfidencialnosti.pdf" target="_blank" rel="noopener">согласие на обработку персональных данных</a>. *</span>
+        </label>
+        <label><input type="checkbox" name="news">
+          <span>Я согласен получать новости и специальные предложения (необязательно).</span>
+        </label>
+      </div>
+      <div class="proposal-actions">
+        <button class="button" type="submit">Запросить предложение</button>
+        <span>* Обязательные поля</span>
+      </div>
+      <p class="proposal-status" role="status"></p>
+    </form>
+`;
 
 function showProposal(projectTitle = '') {
-  renderDialog(proposalTemplate.innerHTML, 'proposal');
+  renderDialog(proposalTemplate, 'proposal');
 
   const project = dialogContent.querySelector('.proposal-project');
   if (projectTitle) {
@@ -224,10 +271,11 @@ document.addEventListener('click', event => {
 
   const type = trigger.dataset.open;
   if (type === 'proposal') {
-    showProposal();
+    showProposal(trigger.dataset.project);
   } else if (type === 'quiz') {
     quizAnswers.length = 0;
-    showQuiz();
+    quizContact = {};
+    showQuizIntro();
   } else if (type === 'max') {
     renderDialog(`
       ${dialogHeading('КОНТАКТЫ', 'Связаться в MAX', 'Номер телефона компании')}
@@ -242,20 +290,36 @@ dialogContent.addEventListener('click', event => {
   const stepButton = event.target.closest('[data-quiz-step]');
   if (!stepButton) return;
 
-  const step = Number(stepButton.dataset.quizStep);
-  if (stepButton.hasAttribute('data-quiz-choice')) {
-    quizAnswers[step] = quizSteps[step].choices[Number(stepButton.dataset.quizChoice)];
-    showQuiz(step + 1);
-  } else {
-    showQuiz(step);
+  const form = stepButton.closest('form');
+  if (form?.hasAttribute('data-quiz-contact')) {
+    quizContact = Object.fromEntries(new FormData(form));
+  } else if (form?.hasAttribute('data-quiz-question')) {
+    quizAnswers[Number(form.dataset.quizQuestion)] = new FormData(form).get('answer');
   }
+  showQuiz(Number(stepButton.dataset.quizStep));
 });
 
 dialogContent.addEventListener('submit', event => {
+  const question = event.target.closest('[data-quiz-question]');
+  if (question) {
+    event.preventDefault();
+    const step = Number(question.dataset.quizQuestion);
+    quizAnswers[step] = new FormData(question).get('answer');
+    showQuiz(step + 1);
+    return;
+  }
+
   const demoForm = event.target.closest('[data-demo-form]');
   if (!demoForm) return;
 
   event.preventDefault();
+  if (demoForm.hasAttribute('data-quiz-contact')) {
+    renderDialog(`
+      ${dialogHeading('Подбор проекта', 'Анкета заполнена', 'Демонстрационная версия. Контакты и ответы не отправлены.')}
+      <form method="dialog"><button class="button dialog-return" value="done">Закрыть</button></form>
+    `, 'quiz');
+    return;
+  }
   renderDialog(`
     ${dialogHeading(demoForm.dataset.demoForm, 'Заявка принята', 'Так выглядит экран подтверждения в демонстрационной версии.')}
     <form method="dialog">

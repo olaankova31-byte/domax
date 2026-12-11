@@ -3,7 +3,7 @@ const mainMenu = document.querySelector('#main-menu');
 const mobileMenu = window.matchMedia('(max-width: 620px)');
 const projectsBar = document.querySelector('.mobile-projects-bar');
 const backgroundContent = projectsBar
-  ? document.querySelectorAll('.hero-copy, .mobile-hero-photo, .hero-reviews, main, footer')
+  ? document.querySelectorAll('.hero-copy, .mobile-quiz-button, .mobile-hero-photo, main, footer')
   : [];
 
 function setMenuOpen(open) {

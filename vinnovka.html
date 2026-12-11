@@ -16,6 +16,7 @@
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="house.css">
   <script src="menu.js" defer></script>
+  <script src="script.js" defer></script>
 </head>
 <body class="house-page" id="top">
 <div class="house-intro">
@@ -45,7 +46,7 @@
           <div class="menu-toggle-slot"><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-menu" aria-label="Открыть меню"><span></span></button></div>
         </div>
         <nav id="main-menu" class="main-menu" aria-label="Главная навигация">
-          <a href="index.html#projects">Проекты</a><a href="index.html#services">Услуги</a><a href="index.html#built">Построено</a><a href="index.html#tour">Экскурсия</a><a href="index.html#mortgage">Ипотека</a><a href="index.html#company">Компания</a><a href="index.html#contacts">Контакты</a>
+          <a href="index.html#projects">Проекты</a><a href="index.html#services">Услуги</a><a href="index.html#built">Построено</a><a href="index.html#mortgage">Ипотека</a><a href="about.html">Компания</a><a href="index.html#contacts">Контакты</a>
         </nav>
       </div>
     </div>
@@ -203,7 +204,7 @@ window.PROJECT_DATA = {"id":478,"area":120,"floors":"1_5","roof_type":"trehskat"
                                     </div>
 
                 <div class="productPage__footer">
-                    <a href="#popup-house-small" class="productPage__btn popup-link">Запросить смету</a>
+                    <button type="button" class="productPage__btn" data-open="proposal" data-project="Винновка" aria-haspopup="dialog">Запросить предложение</button>
                 </div>
 
             </div><!-- /productPage__content -->
@@ -1629,12 +1630,18 @@ window.PROJECT_DATA = {"id":478,"area":120,"floors":"1_5","roof_type":"trehskat"
 
 <footer class="footer">
     <div class="container">
-      <div class="footer-navigation"><a href="index.html#top" aria-label="ДОМАКС — на главную"><img src="assets/logo-footer.png" width="163" height="67" alt="ДОМАКС"></a><nav aria-label="Навигация в подвале"><a href="index.html#projects">Проекты</a><a href="index.html#services">Услуги</a><a href="index.html#built">Построено</a><a href="index.html#mortgage">Ипотека</a><a href="index.html#company">Компания</a><a href="index.html#contacts">Контакты</a></nav></div>
+      <div class="footer-navigation"><a href="index.html#top" aria-label="ДОМАКС — на главную"><img src="assets/logo-footer.png" width="163" height="67" alt="ДОМАКС"></a><nav aria-label="Навигация в подвале"><a href="index.html#projects">Проекты</a><a href="index.html#services">Услуги</a><a href="index.html#built">Построено</a><a href="index.html#mortgage">Ипотека</a><a href="about.html">Компания</a><a href="index.html#contacts">Контакты</a></nav></div>
       <div class="footer-contacts"><div><h2>Офис</h2><a href="index.html#contacts">г. Самара<br> ул. Максима Горького, 27/2</a></div><div><h2>Телефон</h2><a class="footer-phone" href="tel:+79272900202">+7 927 29 00 202</a></div><div><h2>Почта</h2><a href="mailto:domax-samara@mail.ru">domax-samara@mail.ru</a></div><div><h2>Мессенджеры</h2><div class="footer-socials"><a href="https://t.me/+79272900202" target="_blank" rel="noopener">Telegram</a><a href="https://vk.com/domax_samara" target="_blank" rel="noopener">ВКонтакте</a></div></div></div>
       <div class="footer-legal"><p>© 2026 Домакс — строительная компания</p><a href="https://domax-samara.ru/wp-content/uploads/2025/12/politica-konfidencialnosti.pdf" target="_blank" rel="noopener">Политика конфиденциальности</a></div>
       <p class="footer-notice">Сайт носит сугубо информационный характер и не является публичной офертой, определяемой Статьей 437 (2) ГК РФ</p>
     </div>
   </footer>
+  <dialog class="dialog" id="demo-dialog" aria-labelledby="dialog-title">
+    <form method="dialog" class="dialog-close-form">
+      <button class="dialog-close" aria-label="Закрыть" value="close">×</button>
+    </form>
+    <div id="dialog-content"></div>
+  </dialog>
 <script src="house.js"></script>
 <script src="https://domax-samara.ru/wp-content/themes/Domax/assets/libs/jquery/jquery-3.6.0.min.js"></script>
 <script src="https://domax-samara.ru/wp-content/themes/Domax/assets/libs/slick/slick.min.js"></script>

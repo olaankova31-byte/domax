@@ -1,0 +1,35 @@
+@import url("https://fonts.googleapis.com/css2?family=Onest:wght@300&display=swap");
+
+#loader {
+  --page: #eff1f6;
+  --card: #ffffff;
+  --brand: #1b2a8c;
+  --accent: #3d55d6;
+  --line: #d9ddeb;
+  --xl: clamp(34px, 3.6vw, 52px);
+  font: 300 14px/1.45 Onest, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+#loader{position:fixed;inset:0;z-index:100;background:var(--page);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;cursor:pointer;transition:opacity .5s ease,transform .7s cubic-bezier(.7,0,.2,1)}
+#loader.out{opacity:0;transform:translateY(-24px);pointer-events:none}
+html.domax-intro body{overflow:hidden}
+#loader svg{width:min(760px,90vw);max-height:58vh;height:auto;overflow:visible}
+#loader .ln{fill:none;stroke:var(--brand);stroke-width:2.5;stroke-linecap:square;stroke-linejoin:miter}
+#loader .thin{stroke-width:1.5}
+#loader .d{stroke-dasharray:1;stroke-dashoffset:1;animation:domax-intro-draw .4s cubic-bezier(.6,0,.2,1) forwards}
+#loader .guide{fill:none;stroke:#b9c1dc;stroke-width:1;stroke-dasharray:4 6;opacity:0;animation:domax-intro-show .3s ease-out forwards}
+#loader .dim{fill:none;stroke:var(--accent);stroke-width:1.2}
+#loader .hatch{fill:url(#hatch);opacity:0;animation:domax-intro-show .3s ease-out forwards}
+#loader .fill{opacity:0;animation:domax-intro-show .35s ease-out forwards}
+#loader .roof-f{fill:var(--brand)}
+#loader .wall-f{fill:var(--card)}
+#loader .glass{fill:#9fb0ff}
+#loader .smoke{fill:none;stroke:#b9c1dc;stroke-width:3;stroke-linecap:round;opacity:0;animation:domax-intro-smoke 1.2s ease-out 2.05s infinite}
+#loader .pct{font-size:var(--xl);font-weight:300;letter-spacing:-.03em;line-height:1;color:var(--brand);font-variant-numeric:tabular-nums;min-width:4ch;text-align:center}
+#loader .bar{width:min(480px,80vw);height:2px;background:var(--line);margin-top:-12px}
+#loader .bar i{display:block;height:100%;width:0;background:var(--brand)}
+@keyframes domax-intro-draw{to{stroke-dashoffset:0}}
+@keyframes domax-intro-show{to{opacity:1}}
+@keyframes domax-intro-smoke{0%{opacity:0;transform:translateY(0)}30%{opacity:.9}100%{opacity:0;transform:translateY(-16px)}}
+@media (prefers-reduced-motion: reduce) { #loader { display: none; } html.domax-intro body { overflow: auto; } }
+
