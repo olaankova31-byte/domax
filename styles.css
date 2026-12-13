@@ -198,20 +198,6 @@ section[id] { scroll-margin-top: 24px; }
 .tour-object-options legend { margin-bottom: 8px; color: var(--navy); font-size: 15px; font-weight: 600; }
 .tour-object-options label { display: flex; align-items: center; gap: 7px; padding: 7px 10px; border: 1px solid var(--line); border-radius: 4px; font-size: 14px; }
 .tour-object-options input { margin: 0; accent-color: var(--navy); }
-.about-intro {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, .9fr);
-  gap: clamp(24px, 4vw, 56px);
-  align-items: center;
-  padding: clamp(24px, 4vw, 52px);
-  margin-bottom: clamp(42px, 7vw, 88px);
-  border-radius: 12px;
-  background: var(--light);
-}
-.about-intro h1 { color: var(--navy); font-size: clamp(36px, 5.2vw, 68px); font-weight: 600; line-height: 1.04; letter-spacing: -.035em; }
-.about-intro p { margin-top: 12px; color: #4f5f72; font-size: clamp(15px, 1.4vw, 18px); }
-.about-intro .about-intro-lead { margin-top: 16px; color: var(--navy); font-size: clamp(22px, 2.8vw, 36px); font-weight: 500; line-height: 1.15; text-wrap: balance; }
-.about-intro img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 11; border-radius: 8px; object-fit: cover; }
 .about-content .modern-content { min-height: 0; margin-top: 34px; align-items: stretch; }
 .about-content .modern-photo { position: static; grid-column: 1; grid-row: 1; width: 100%; height: auto; max-height: 580px; object-fit: cover; }
 .about-content .modern-details { margin-inline-start: 0; }
@@ -261,7 +247,7 @@ section[id] { scroll-margin-top: 24px; }
   .company-panel-summary { gap: 10px; }
   .company-panel-summary p { font-size: 13px; }
   .hero-tour-button { margin-top: 0; border-color: var(--line); font-size: 14px; }
-  .about-intro, .about-content .modern-content, .about-points ul, .tour-page-layout { grid-template-columns: 1fr; }
+  .about-content .modern-content, .about-points ul, .tour-page-layout { grid-template-columns: 1fr; }
   .about-content .modern-content > div { grid-column: 1; }
   .about-content .modern-photo { grid-row: auto; max-height: 350px; }
   .about-callback-layout, .about-callback-fields { grid-template-columns: 1fr; }
