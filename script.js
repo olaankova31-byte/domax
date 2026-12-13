@@ -88,34 +88,36 @@ const quizSteps = [
   {
     title: 'У вас уже есть участок?',
     choices: [
-      { label: 'Да, участок есть' },
-      { label: 'Нет, ищу участок' },
+      { label: 'Да, участок есть', visual: 'plot-ready' },
+      { label: 'Нет, ищу участок', visual: 'plot-search' },
     ],
   },
   {
-    title: 'Сколько этажей вы хотели бы?',
+    title: 'Какие дома вам нравятся?',
     widePhotos: true,
     choices: [
-      { label: '1 этаж', image: 'assets/project-sloboda.png' },
-      { label: '2 этажа', image: 'assets/project-kozelki.png' },
-      { label: '3 этажа', image: 'quiz-three-storey.webp' },
+      { label: 'Одноэтажные', image: 'assets/project-sloboda.png' },
+      { label: 'Мансардные', visual: 'attic' },
+      { label: 'Двухэтажные', image: 'assets/project-kozelki.png' },
     ],
   },
   {
     title: 'Какая площадь дома вам подходит?',
+    widePhotos: true,
     choices: [
-      { label: 'До 200 м²', visual: 'plan-small' },
-      { label: '200–400 м²', visual: 'plan-medium' },
-      { label: 'Более 400 м²', visual: 'plan-large' },
+      { label: 'До 100 м²', visual: 'area-small' },
+      { label: 'До 150 м²', visual: 'area-medium' },
+      { label: 'Более 150 м²', visual: 'area-large' },
     ],
   },
   {
     title: 'Какой бюджет вы планируете на строительство дома?',
+    widePhotos: true,
     choices: [
-      { label: 'До 10 млн ₽' },
-      { label: '10–15 млн ₽' },
-      { label: '15–20 млн ₽' },
-      { label: 'Более 20 млн ₽' },
+      { label: 'До 10 млн ₽', visual: 'budget-1' },
+      { label: '10–15 млн ₽', visual: 'budget-2' },
+      { label: '15–20 млн ₽', visual: 'budget-3' },
+      { label: 'Более 20 млн ₽', visual: 'budget-4' },
     ],
   },
 ];
@@ -175,7 +177,7 @@ function showQuiz(step, direction = 'forward') {
       <label class="quiz-option">
         <input type="radio" name="answer" value="${index}" required ${quizAnswers[step] === String(index) ? 'checked' : ''}>
         ${image ? `<img class="quiz-option-visual" src="${image}" alt="" width="480" height="381">` : ''}
-        ${visual ? `<span class="quiz-option-visual quiz-visual--${visual}" aria-hidden="true"><span></span></span>` : ''}
+        ${visual ? `<span class="quiz-option-visual quiz-visual--${visual}" aria-hidden="true"></span>` : ''}
         <span class="quiz-option-label">${label}</span>
       </label>
     `).join('');
@@ -183,7 +185,7 @@ function showQuiz(step, direction = 'forward') {
     renderQuiz(`
       ${dialogHeading(heading, title)}
       <form data-quiz-question="${step}">
-        <fieldset class="quiz-options${widePhotos ? ' quiz-options--floors' : ''}" data-count="${choices.length}" aria-labelledby="dialog-title">${options}</fieldset>
+        <fieldset class="quiz-options${widePhotos ? ' quiz-options--photos' : ''}" data-count="${choices.length}" aria-labelledby="dialog-title">${options}</fieldset>
         ${progress}
         <div class="quiz-actions">${back}<button class="button" type="submit">Далее</button></div>
       </form>
@@ -196,8 +198,8 @@ function showQuiz(step, direction = 'forward') {
   </div>`);
 
   renderQuiz(`
-    ${dialogHeading(heading, 'Куда отправить подборку?',
-      'Оставьте контакты, чтобы получить подходящие проекты и расчёт стоимости.')}
+    ${dialogHeading(heading, 'Оставьте ваш контакт',
+      'Подберём подходящие проекты и подготовим расчёт стоимости.')}
     <form data-demo-form="Подбор проекта" data-quiz-contact>
       ${quizFields}
       ${progress}
@@ -213,6 +215,19 @@ function showQuiz(step, direction = 'forward') {
 }
 
 const contactDialogs = {
+  tour: {
+    kicker: 'ЭКСКУРСИЯ ДОМАКС',
+    title: 'Записаться на экскурсию',
+    description: 'Покажем, как мы строим дома. Оставьте контакты, чтобы согласовать объект и время визита.',
+    fields: `
+      <fieldset class="tour-object-options">
+        <legend>Какой объект хотите посмотреть?</legend>
+        <label><input type="radio" name="object" value="in-progress" checked> Строящийся дом</label>
+        <label><input type="radio" name="object" value="finished"> Готовый дом</label>
+      </fieldset>
+    `,
+    button: 'Записаться на экскурсию',
+  },
   callback: {
     kicker: 'ОБРАТНЫЙ ЗВОНОК',
     title: 'Заказать звонок',
@@ -313,7 +328,7 @@ function showProject(card) {
       Материал: ${material} · Стоимость от ${Number(price).toLocaleString('ru-RU')} ₽
     </p>
     <div class="project-dialog-actions">
-      <button class="button" type="button" data-request-proposal>Запросить предложение</button>
+      <button class="button" type="button" data-request-proposal>Хочу такой дом</button>
       <a class="button button--outline" href="${url}" target="_blank" rel="noopener">Смотреть проект</a>
     </div>
   `, 'project');
@@ -394,11 +409,17 @@ dialogContent.addEventListener('submit', event => {
     return;
   }
   renderDialog(`
-    ${dialogHeading(demoForm.dataset.demoForm, 'Заявка принята', 'Так выглядит экран подтверждения в демонстрационной версии.')}
+    ${dialogHeading(demoForm.dataset.demoForm, 'Заявка заполнена', 'Демонстрационная версия. Контакты не отправлены.')}
     <form method="dialog">
       <button class="button dialog-return" value="done">К главной</button>
     </form>
   `);
+});
+
+document.querySelector('[data-inline-callback]')?.addEventListener('submit', event => {
+  event.preventDefault();
+  event.currentTarget.querySelector('.about-callback-status').textContent =
+    'Демонстрационная версия. Контакты не отправлены.';
 });
 
 dialog.addEventListener('click', event => {

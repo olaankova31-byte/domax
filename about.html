@@ -4,9 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>О компании | ДОМАКС</title>
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=company-tour">
   <link rel="stylesheet" href="house.css">
-  <script src="menu.js" defer></script>
+  <script src="menu.js?v=company-tour" defer></script>
+  <script src="script.js?v=company-tour" defer></script>
 </head>
 <body class="about-page" id="top">
   <header class="hero house-header about-header">
@@ -30,18 +31,68 @@
           </a>
           <div class="masthead-contact">
             <a href="tel:+79272900202"><span class="masthead-phone-icon" aria-hidden="true">☎︎</span>+7 927 29 00 202</a>
-            <a class="button button--light callback" href="tel:+79272900202">Заказать звонок</a>
+            <button class="button button--light callback" type="button" data-open="callback" aria-haspopup="dialog">Заказать звонок</button>
           </div>
           <div class="menu-toggle-slot"><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-menu" aria-label="Открыть меню"><span></span></button></div>
         </div>
         <nav id="main-menu" class="main-menu" aria-label="Главная навигация">
-          <a href="index.html#projects">Проекты</a><a href="index.html#services">Услуги</a><a href="index.html#built">Построено</a><a href="index.html#mortgage">Ипотека</a><a href="about.html" aria-current="page">Компания</a><a href="index.html#contacts">Контакты</a>
+          <a href="index.html#projects">Проекты</a><a href="index.html#services">Услуги</a><a href="index.html#built">Построено</a><a href="index.html#mortgage">Ипотека</a><div class="company-nav">
+            <button type="button" class="company-nav-toggle" aria-expanded="false" aria-controls="company-menu">Компания</button>
+            <div class="company-panel" id="company-menu" hidden>
+              <div class="company-panel-content">
+                <div class="company-panel-links">
+                  <a href="about.html#modern" aria-current="page">О нас <span aria-hidden="true">↗</span></a>
+                  <a href="tour.html">Экскурсия в компанию <span aria-hidden="true">↗</span></a>
+                </div>
+                <div class="company-panel-summary">
+                  <p><strong>ДОМАКС</strong> — строительная компания полного цикла. Проектируем и строим загородные дома для жизни в Самаре и области.</p>
+                  <button class="button" type="button" data-open="tour" aria-haspopup="dialog">Записаться на экскурсию</button>
+                </div>
+              </div>
+              <img src="assets/guarantee-house.png" width="630" height="642" alt="Специалист ДОМАКС на строящемся объекте" loading="lazy">
+            </div>
+          </div><a href="index.html#contacts">Контакты</a>
         </nav>
       </div>
     </div>
   </header>
-  <main class="about-content container">
-    <h1 class="section-title"><strong>О компании</strong></h1>
+  <main class="about-content">
+    <div class="container about-intro">
+      <h1 class="section-title"><strong>О компании ДОМАКС</strong></h1>
+      <p>Проектируем и строим загородные дома в Самаре и области.</p>
+    </div>
+    <section class="modern container" id="modern" aria-labelledby="modern-title">
+      <div class="modern-heading">
+        <img loading="lazy" src="assets/modern-heading.png" width="100" height="112" alt="">
+        <div>
+          <h2 id="modern-title" class="section-title"><strong>Воплощаем современные дома,</strong><br> которые будут актуальны даже через 30 лет</h2>
+          <p>Будьте в тренде, живя в своём коттедже</p>
+        </div>
+      </div>
+      <div class="modern-content">
+        <img loading="lazy" class="modern-photo" src="assets/modern-house.png" width="680" height="978" alt="Современный двухэтажный коттедж">
+        <div>
+          <p class="modern-lead">Компания ДОМАКС проектирует и <strong>строит загородные дома по индивидуальным или готовым проектам.</strong> Используем лучшие материалы: <strong>кирпич, газоблок, керамоблок.</strong></p>
+          <div class="modern-details">
+            <p>Наши специалисты спроектируют удобный дом и построят его за 60 дней под ключ в Самаре и 100 км от Самары. Каждый наш проект создается профессиональными архитекторами и конструкторами с особым вниманием к деталям.</p>
+            <p><strong>Мы понимаем, что необходимо в проекте для комфортной жизни в загородном доме.</strong></p>
+            <p>Все наши проекты соответствуют последним СНиПам и градостроительным нормативам и разработаны под российский рынок строительных материалов. Все соответствует ГОСТ и СП.</p>
+            <p>Мы аккредитованы в 5 банках Сбер, Альфа, Дом.рф, ВТБ, Россельхоз.</p>
+            <p>Всегда на шаг впереди, продумываем наперед весь план. Следим за инновациями и внедряем технологичные решения.</p>
+            <p><strong>Ровные, аккуратные швы, чистая кладка — результат</strong> опыта, контроля на каждом этапе и соблюдения современных технологий. Кладка получается теплее на 20-25%, за счёт отсутствия мостиков холода. Особое внимание уделяется культуре производства: чистота и порядок поддерживаются на всех этапах строительства.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="container about-points" aria-labelledby="about-points-title">
+      <h2 class="section-title" id="about-points-title"><strong>Как мы работаем</strong></h2>
+      <ul>
+        <li><strong>Проектируем под вашу семью</strong><p>Подбираем готовый проект или разрабатываем индивидуальный.</p></li>
+        <li><strong>Согласовываем смету заранее</strong><p>Фиксируем стоимость в договоре и разбиваем работу на этапы.</p></li>
+        <li><strong>Показываем объекты</strong><p>На экскурсии можно увидеть, как устроена стройка, и задать вопросы.</p><a href="tour.html">Об экскурсии →</a></li>
+      </ul>
+    </section>
+    <div class="container about-reviews">
     <aside class="company-reviews" aria-labelledby="company-reviews-title">
       <div class="company-reviews-heading">
         <span class="company-reviews-icon" aria-hidden="true"><span></span></span>
@@ -57,6 +108,32 @@
       </div>
       <a class="button company-reviews-action" href="https://yandex.ru/maps/org/domaks/234502009491/reviews/" target="_blank" rel="noopener">Смотреть отзывы</a>
     </aside>
+    </div>
+    <section class="about-callback" aria-labelledby="about-callback-title">
+      <div class="container">
+        <div class="about-callback-heading">
+          <h2 id="about-callback-title">Заказать<br> обратный звонок</h2>
+          <p>Свяжемся с вами и обсудим детали проекта.</p>
+        </div>
+        <form class="about-callback-form" data-inline-callback method="dialog">
+          <div class="about-callback-fields">
+            <input name="name" aria-label="Ваше имя" placeholder="Ваше имя" autocomplete="name" required>
+            <input name="phone" aria-label="Ваш телефон" placeholder="Ваш телефон" type="tel" autocomplete="tel" minlength="7" required>
+            <input name="email" aria-label="Ваш email" placeholder="Ваш email" type="email" autocomplete="email">
+            <select name="location" aria-label="Где планируете строить">
+              <option value="">Место строительства</option>
+              <option>Самара</option>
+              <option>Самарская область</option>
+              <option>Ещё не решили</option>
+            </select>
+            <button class="button button--white" type="submit">Отправить</button>
+          </div>
+          <label><input type="checkbox" name="consent" required><span>Соглашаюсь с <a href="https://domax-samara.ru/wp-content/uploads/2025/12/politica-konfidencialnosti.pdf" target="_blank" rel="noopener">обработкой персональных данных</a>.</span></label>
+          <label><input type="checkbox" name="news"><span>Хочу получать новости и специальные предложения.</span></label>
+          <p class="about-callback-status" role="status"></p>
+        </form>
+      </div>
+    </section>
   </main>
   <footer class="footer">
     <div class="container">
@@ -66,5 +143,11 @@
       <p class="footer-notice">Сайт носит сугубо информационный характер и не является публичной офертой, определяемой Статьей 437 (2) ГК РФ</p>
     </div>
   </footer>
+  <dialog class="dialog" id="demo-dialog" aria-labelledby="dialog-title">
+    <form method="dialog" class="dialog-close-form">
+      <button class="dialog-close" aria-label="Закрыть" value="close">×</button>
+    </form>
+    <div id="dialog-content"></div>
+  </dialog>
 </body>
 </html>

@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>ДОМАКС — строительство коттеджей в Самаре</title>
   <meta name="description" content="ДОМАКС проектирует и строит загородные дома под ключ в Самаре и Самарской области.">
-  <link rel="stylesheet" href="styles.css?v=mobile-cta">
+  <link rel="stylesheet" href="styles.css?v=company-tour">
   <link rel="stylesheet" href="intro.css">
-  <script src="menu.js?v=quiz-dock" defer></script>
-  <script src="script.js?v=quiz-photos" defer></script>
+  <script src="menu.js?v=company-tour" defer></script>
+  <script src="script.js?v=company-tour" defer></script>
 </head>
 <body class="home-page" id="top">
 <div id="loader" hidden aria-hidden="true">
@@ -87,7 +87,22 @@
           <a href="#services">Услуги</a>
           <a href="#built">Построено</a>
           <a href="#mortgage">Ипотека</a>
-          <a href="about.html">Компания</a>
+          <div class="company-nav">
+            <button type="button" class="company-nav-toggle" aria-expanded="false" aria-controls="company-menu">Компания</button>
+            <div class="company-panel" id="company-menu" hidden>
+              <div class="company-panel-content">
+                <div class="company-panel-links">
+                  <a href="about.html#modern">О нас <span aria-hidden="true">↗</span></a>
+                  <a href="tour.html">Экскурсия в компанию <span aria-hidden="true">↗</span></a>
+                </div>
+                <div class="company-panel-summary">
+                  <p><strong>ДОМАКС</strong> — строительная компания полного цикла. Проектируем и строим загородные дома для жизни в Самаре и области.</p>
+                  <button class="button" type="button" data-open="tour" aria-haspopup="dialog">Записаться на экскурсию</button>
+                </div>
+              </div>
+              <img src="assets/guarantee-house.png" width="630" height="642" alt="Специалист ДОМАКС на строящемся объекте" loading="lazy">
+            </div>
+          </div>
           <a href="#contacts">Контакты</a>
           <div class="mobile-menu-contacts mobile-only">
             <p>г. Самара, ул. Максима Горького, 27/2</p>
@@ -107,6 +122,9 @@
         <p class="hero-location">в Самаре<br> и области</p>
         <button class="button mobile-quiz-button mobile-only" type="button" data-open="quiz" aria-haspopup="dialog">
           Подобрать проект <img src="assets/mobile-project-arrow-open.svg" width="18" height="18" alt="">
+        </button>
+        <button class="button button--white hero-tour-button" type="button" data-open="tour" aria-haspopup="dialog">
+          Увидеть, как мы строим <img src="assets/mobile-project-arrow-open.svg" width="18" height="18" alt="">
         </button>
       </div>
 
@@ -360,7 +378,7 @@
       </div>
     </section>
 
-    <section class="modern container" aria-labelledby="modern-title">
+    <section class="modern container" id="modern" aria-labelledby="modern-title">
       <div class="modern-heading">
         <img loading="lazy" src="assets/modern-heading.png" width="100" height="112" alt="">
         <div>

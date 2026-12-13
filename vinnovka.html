@@ -13,10 +13,10 @@
   <link rel="stylesheet" href="https://domax-samara.ru/wp-content/themes/Domax/assets/libs/magnific-popup/magnific-popup.css">
   <link rel="stylesheet" href="https://domax-samara.ru/wp-content/themes/Domax/assets/css/main.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@6.1/dist/fancybox/fancybox.css">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=company-tour">
   <link rel="stylesheet" href="house.css">
-  <script src="menu.js" defer></script>
-  <script src="script.js" defer></script>
+  <script src="menu.js?v=company-tour" defer></script>
+  <script src="script.js?v=company-tour" defer></script>
 </head>
 <body class="house-page" id="top">
 <div class="house-intro">
@@ -46,7 +46,22 @@
           <div class="menu-toggle-slot"><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-menu" aria-label="Открыть меню"><span></span></button></div>
         </div>
         <nav id="main-menu" class="main-menu" aria-label="Главная навигация">
-          <a href="index.html#projects">Проекты</a><a href="index.html#services">Услуги</a><a href="index.html#built">Построено</a><a href="index.html#mortgage">Ипотека</a><a href="about.html">Компания</a><a href="index.html#contacts">Контакты</a>
+          <a href="index.html#projects">Проекты</a><a href="index.html#services">Услуги</a><a href="index.html#built">Построено</a><a href="index.html#mortgage">Ипотека</a><div class="company-nav">
+            <button type="button" class="company-nav-toggle" aria-expanded="false" aria-controls="company-menu">Компания</button>
+            <div class="company-panel" id="company-menu" hidden>
+              <div class="company-panel-content">
+                <div class="company-panel-links">
+                  <a href="about.html#modern">О нас <span aria-hidden="true">↗</span></a>
+                  <a href="tour.html">Экскурсия в компанию <span aria-hidden="true">↗</span></a>
+                </div>
+                <div class="company-panel-summary">
+                  <p><strong>ДОМАКС</strong> — строительная компания полного цикла. Проектируем и строим загородные дома для жизни в Самаре и области.</p>
+                  <button class="button" type="button" data-open="tour" aria-haspopup="dialog">Записаться на экскурсию</button>
+                </div>
+              </div>
+              <img src="assets/guarantee-house.png" width="630" height="642" alt="Специалист ДОМАКС на строящемся объекте" loading="lazy">
+            </div>
+          </div><a href="index.html#contacts">Контакты</a>
         </nav>
       </div>
     </div>
@@ -204,7 +219,7 @@ window.PROJECT_DATA = {"id":478,"area":120,"floors":"1_5","roof_type":"trehskat"
                                     </div>
 
                 <div class="productPage__footer">
-                    <button type="button" class="productPage__btn" data-open="proposal" data-project="Винновка" aria-haspopup="dialog">Запросить предложение</button>
+                    <button type="button" class="productPage__btn" data-open="proposal" data-project="Винновка" aria-haspopup="dialog">Хочу такой дом</button>
                 </div>
 
             </div><!-- /productPage__content -->
@@ -1612,7 +1627,7 @@ window.PROJECT_DATA = {"id":478,"area":120,"floors":"1_5","roof_type":"trehskat"
                                     </div>
                                     <div class="productPageExpand__asidePriceMetr"></div>
                                 </div>
-                                <button type="button" class="productPageExpand__asideBtn" data-open="proposal" data-project="Винновка" aria-haspopup="dialog">Запросить предложение</button>
+                                <button type="button" class="productPageExpand__asideBtn" data-open="proposal" data-project="Винновка" aria-haspopup="dialog">Заказать дом</button>
                             </div>
     
                         </div>
