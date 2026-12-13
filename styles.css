@@ -1484,6 +1484,7 @@ section[id] { scroll-margin-top: 24px; }
   .site-header--inner { padding-bottom: 12px; }
 }
 @media (min-width: 951px) {
+  .site-header--inner { background: none; }
   .site-header--inner .hero-navigation { background: #141e35; }
 }
 @media (max-width: 620px) {
