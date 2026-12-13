@@ -6,7 +6,7 @@ const companyNav = mainMenu.querySelector('.company-nav');
 const companyToggle = companyNav?.querySelector('.company-nav-toggle');
 const companyPanel = companyNav?.querySelector('.company-panel');
 const backgroundContent = projectsBar
-  ? document.querySelectorAll('.hero-copy, .mobile-quiz-button, .mobile-hero-photo, main, footer')
+  ? document.querySelectorAll('.hero-copy, .mobile-quiz-button, .mobile-hero-photo, .hero-tour-button, main, footer')
   : [];
 
 function setMenuOpen(open) {

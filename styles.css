@@ -193,7 +193,23 @@ section[id] { scroll-margin-top: 24px; }
 .company-panel-summary p { flex: 1 1 235px; color: #4f5f72; font-size: 15px; }
 .company-panel-summary .button { padding-inline: 16px; font-size: 14px; }
 .company-panel > img { width: 100%; height: 100%; max-height: 370px; object-fit: cover; object-position: center 38%; }
-.hero-tour-button { grid-column: 1 / -1; justify-self: start; gap: 10px; margin-top: 24px; }
+.hero-tour-button {
+  position: absolute;
+  z-index: 2;
+  bottom: 28px;
+  left: 50%;
+  width: clamp(134px, 12.8vw, 166px);
+  aspect-ratio: 1;
+  transform: translateX(-50%);
+  padding: 8px;
+  border-radius: 50%;
+  color: var(--navy);
+  font-size: clamp(15px, 1.36vw, 19px);
+  font-weight: 600;
+  line-height: 1.25;
+  box-shadow: var(--shadow);
+}
+.hero-tour-button:hover { filter: none; background: var(--light); }
 .tour-object-options { display: flex; flex-wrap: wrap; gap: 8px 14px; margin: 20px 0 0; padding: 0; border: 0; }
 .tour-object-options legend { margin-bottom: 8px; color: var(--navy); font-size: 15px; font-weight: 600; }
 .tour-object-options label { display: flex; align-items: center; gap: 7px; padding: 7px 10px; border: 1px solid var(--line); border-radius: 4px; font-size: 14px; }
@@ -234,6 +250,7 @@ section[id] { scroll-margin-top: 24px; }
 }
 @media (min-width: 621px) and (max-width: 950px) {
   .main-menu { position: relative; z-index: 3; }
+  .hero-tour-button { bottom: 68px; }
 }
 @media (max-width: 620px) {
   .company-nav-toggle { justify-content: space-between; width: 100%; min-height: 44px; text-align: left; }
@@ -246,7 +263,7 @@ section[id] { scroll-margin-top: 24px; }
   .company-panel > img { display: none; }
   .company-panel-summary { gap: 10px; }
   .company-panel-summary p { font-size: 13px; }
-  .hero-tour-button { margin-top: 0; border-color: var(--line); font-size: 14px; }
+  .hero-tour-button { bottom: 14px; width: 112px; font-size: 14px; }
   .about-content .modern-content, .about-points ul, .tour-page-layout { grid-template-columns: 1fr; }
   .about-content .modern-content > div { grid-column: 1; }
   .about-content .modern-photo { grid-row: auto; max-height: 350px; }
