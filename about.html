@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>О компании | ДОМАКС</title>
-  <link rel="stylesheet" href="styles.css?v=about-details">
+  <link rel="stylesheet" href="styles.css?v=domax-dec13">
   <link rel="stylesheet" href="house.css">
-  <script src="menu.js?v=company-tour" defer></script>
-  <script src="script.js?v=company-tour" defer></script>
+  <script src="menu.js?v=domax-dec13" defer></script>
+  <script src="script.js?v=domax-dec13" defer></script>
 </head>
 <body class="about-page" id="top">
-  <header class="hero house-header about-header">
+  <header class="hero site-header site-header--inner">
     <div class="hero-utility">
       <div class="hero-utility-inner">
         <a class="announcement" href="https://vk.com/domax_samara" target="_blank" rel="noopener">
@@ -21,22 +21,42 @@
         <a class="masthead-address hero-utility-address" href="index.html#contacts"><span>г. Самара, ул. Максима Горького, 27/2</span></a>
       </div>
     </div>
+
     <div class="container">
       <div class="hero-navigation">
         <div class="masthead">
+          <div class="menu-toggle-slot">
+            <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-menu" aria-label="Открыть меню">
+              <span class="mobile-menu-label"><img src="assets/mobile-menu.svg" alt="">Меню</span>
+              <span class="mobile-menu-label mobile-menu-close"><img src="assets/mobile-menu-close.svg" alt="">Закрыть</span>
+            </button>
+          </div>
           <a class="masthead-address" href="index.html#contacts"><span>г. Самара<span class="masthead-address-separator">,</span><br> ул. Максима Горького, 27/2</span></a>
           <a class="brand" href="index.html#top" aria-label="ДОМАКС — на главную">
-            <picture><source media="(min-width: 951px)" srcset="assets/logo-header-desktop.png" width="298" height="105"><img src="assets/logo-header.png" width="216" height="89" alt="ДОМАКС — строительная компания"></picture>
+            <picture>
+              <source media="(min-width: 951px)" srcset="assets/logo-header-desktop.png" width="298" height="105">
+              <img src="assets/logo-header.png" width="216" height="89" alt="ДОМАКС — строительная компания">
+            </picture>
             <span class="desktop-brand-caption" aria-hidden="true">строительная<br>компания</span>
           </a>
           <div class="masthead-contact">
             <a href="tel:+79272900202"><span class="masthead-phone-icon" aria-hidden="true">☎︎</span>+7 927 29 00 202</a>
-            <button class="button button--light callback" type="button" data-open="callback" aria-haspopup="dialog">Заказать звонок</button>
+            <button class="button button--light callback" type="button" data-open="callback">Заказать звонок</button>
           </div>
-          <div class="menu-toggle-slot"><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-menu" aria-label="Открыть меню"><span></span></button></div>
+          <div class="mobile-quick-contacts mobile-only">
+            <a class="mobile-quick-call" href="tel:+79272900202"><img src="assets/mobile-call.svg" alt="">Звонок</a>
+            <a href="https://t.me/+79272900202" target="_blank" rel="noopener" aria-label="Telegram"><img src="assets/telegram-white.png" width="17" height="17" alt="">TG</a>
+            <button type="button" data-open="max"><img src="assets/max.svg" width="17" height="17" alt="">MAX</button>
+          </div>
         </div>
+
         <nav id="main-menu" class="main-menu" aria-label="Главная навигация">
-          <a href="index.html#projects">Проекты</a><a href="index.html#services">Услуги</a><a href="index.html#built">Построено</a><a href="index.html#mortgage">Ипотека</a><div class="company-nav">
+          <p class="mobile-menu-heading mobile-only">Меню</p>
+          <a href="vinnovka.html">Проекты</a>
+          <a href="index.html#services">Услуги</a>
+          <a href="index.html#built">Построено</a>
+          <a href="index.html#mortgage">Ипотека</a>
+          <div class="company-nav">
             <button type="button" class="company-nav-toggle" aria-expanded="false" aria-controls="company-menu">Компания</button>
             <div class="company-panel" id="company-menu" hidden>
               <div class="company-panel-content">
@@ -51,13 +71,38 @@
               </div>
               <img src="assets/guarantee-house.png" width="630" height="642" alt="Специалист ДОМАКС на строящемся объекте" loading="lazy">
             </div>
-          </div><a href="index.html#contacts">Контакты</a>
+          </div>
+          <a href="index.html#contacts">Контакты</a>
+          <div class="mobile-menu-contacts mobile-only">
+            <p>г. Самара, ул. Максима Горького, 27/2</p>
+            <a class="mobile-menu-phone" href="tel:+79272900202">+7 927 29 00 202</a>
+            <div class="mobile-menu-messengers">
+              <a href="https://t.me/+79272900202" target="_blank" rel="noopener">Telegram<img src="assets/telegram-white.png" width="18" height="18" alt=""></a>
+              <button type="button" data-open="max">MAX<img src="assets/max.svg" width="18" height="18" alt=""></button>
+            </div>
+          </div>
         </nav>
       </div>
     </div>
   </header>
   <main class="about-content">
-    <section class="modern container" id="modern" aria-labelledby="modern-title">
+    <div class="container about-reviews" id="modern">
+      <aside class="company-reviews" aria-labelledby="company-reviews-title">
+        <div class="company-reviews-heading">
+          <span class="company-reviews-icon" aria-hidden="true"><span></span></span>
+          <h2 id="company-reviews-title">Отзывы о нас</h2>
+        </div>
+        <div class="company-reviews-sources">
+          <a href="https://yandex.ru/maps/org/domaks/234502009491/reviews/" target="_blank" rel="noopener">
+            <span class="company-reviews-yandex" aria-hidden="true">Я</span>Яндекс
+          </a>
+          <a href="https://vk.com/domax_samara" target="_blank" rel="noopener">
+            <img src="assets/vk-reviews.png" width="24" height="24" alt="">ВКонтакте
+          </a>
+        </div>
+      </aside>
+    </div>
+    <section class="modern container" aria-labelledby="modern-title">
       <div class="modern-heading">
         <img loading="lazy" src="assets/modern-heading.png" width="100" height="112" alt="">
         <div>
@@ -80,35 +125,10 @@
         </div>
       </div>
     </section>
-    <section class="container about-points" aria-labelledby="about-points-title">
-      <h2 class="section-title" id="about-points-title"><strong>Как мы работаем</strong></h2>
-      <ul>
-        <li><strong>Проектируем под вашу семью</strong><p>Подбираем готовый проект или разрабатываем индивидуальный.</p></li>
-        <li><strong>Согласовываем смету заранее</strong><p>Фиксируем стоимость в договоре и разбиваем работу на этапы.</p></li>
-        <li><strong>Показываем объекты</strong><p>На экскурсии можно увидеть, как устроена стройка, и задать вопросы.</p><a href="tour.html">Об экскурсии →</a></li>
-      </ul>
-    </section>
-    <div class="container about-reviews">
-    <aside class="company-reviews" aria-labelledby="company-reviews-title">
-      <div class="company-reviews-heading">
-        <span class="company-reviews-icon" aria-hidden="true"><span></span></span>
-        <h2 id="company-reviews-title">Отзывы о нас</h2>
-      </div>
-      <div class="company-reviews-sources">
-        <a href="https://yandex.ru/maps/org/domaks/234502009491/reviews/" target="_blank" rel="noopener">
-          <span class="company-reviews-yandex" aria-hidden="true">Я</span>Яндекс
-        </a>
-        <a href="https://vk.com/domax_samara" target="_blank" rel="noopener">
-          <img src="assets/vk-reviews.png" width="24" height="24" alt="">ВКонтакте
-        </a>
-      </div>
-      <a class="button company-reviews-action" href="https://yandex.ru/maps/org/domaks/234502009491/reviews/" target="_blank" rel="noopener">Смотреть отзывы</a>
-    </aside>
-    </div>
     <section class="about-callback" aria-labelledby="about-callback-title">
       <div class="container about-callback-layout">
         <div class="about-callback-heading">
-          <h2 id="about-callback-title">Заказать обратный звонок</h2>
+          <h2 id="about-callback-title">Заказать<br><span>обратный звонок</span></h2>
           <p>Свяжемся с вами и обсудим детали проекта.</p>
           <a class="about-callback-phone" href="tel:+79272900202">+7 927 29 00 202</a>
         </div>

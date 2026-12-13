@@ -1,7 +1,7 @@
 const quizInvite = document.querySelector('.quiz-invite');
-const mobileQuizTrigger = document.querySelector('.mobile-quiz-button');
+const mobileHeroPhoto = document.querySelector('.mobile-hero-photo');
 
-if (quizInvite && mobileQuizTrigger) {
+if (quizInvite && mobileHeroPhoto) {
   const revealInvite = () => {
     // Let the first screen settle before drawing attention to the quiz.
     setTimeout(() => document.body.classList.add('quiz-ready'), 1400);
@@ -20,17 +20,17 @@ if (quizInvite && mobileQuizTrigger) {
 
   quizInvite.querySelector('.invite-close').addEventListener('click', () => {
     quizInvite.hidden = true;
-    const fallback = mobileQuizTrigger.getClientRects().length
+    const fallback = mobileHeroPhoto.getClientRects().length
       ? document.querySelector('.mobile-projects-bar .button')
       : document.querySelector('.callback');
     fallback.focus({ preventScroll: true });
   });
 
-  // On mobile, show the compact launcher only after the hero button scrolls offscreen.
+  // On mobile, show the compact launcher only after the hero photo scrolls offscreen.
   const observer = new IntersectionObserver(([entry]) => {
     quizInvite.classList.toggle('is-past-hero', entry.boundingClientRect.bottom < entry.rootBounds.top);
   }, { rootMargin: '-64px 0px 0px' });
-  observer.observe(mobileQuizTrigger);
+  observer.observe(mobileHeroPhoto);
 }
 
 const filters = document.querySelector('#project-filters');
@@ -87,9 +87,10 @@ let quizAdvanceTimer;
 const quizSteps = [
   {
     title: 'У вас уже есть участок?',
+    illustration: 'assets/tour-novaya-dubrava.jpg',
     choices: [
-      { label: 'Да, участок есть', visual: 'plot-ready' },
-      { label: 'Нет, ищу участок', visual: 'plot-search' },
+      { label: 'Да, участок есть' },
+      { label: 'Нет, ищу участок' },
     ],
   },
   {
@@ -112,12 +113,11 @@ const quizSteps = [
   },
   {
     title: 'Какой бюджет вы планируете на строительство дома?',
-    widePhotos: true,
     choices: [
-      { label: 'До 10 млн ₽', visual: 'budget-1' },
-      { label: '10–15 млн ₽', visual: 'budget-2' },
-      { label: '15–20 млн ₽', visual: 'budget-3' },
-      { label: 'Более 20 млн ₽', visual: 'budget-4' },
+      { label: 'До 10 млн ₽' },
+      { label: '10–15 млн ₽' },
+      { label: '15–20 млн ₽' },
+      { label: 'Более 20 млн ₽' },
     ],
   },
 ];
@@ -149,6 +149,7 @@ function renderDialog(markup, variant = '') {
 
   dialog.classList.toggle('dialog--project', variant === 'project');
   dialog.classList.toggle('dialog--proposal', variant === 'proposal');
+  dialog.classList.toggle('dialog--tour', variant === 'tour');
   dialog.classList.toggle('dialog--quiz', variant === 'quiz');
   dialogContent.innerHTML = markup;
   if (!dialog.open) {
@@ -172,7 +173,7 @@ function showQuiz(step, direction = 'forward') {
   const progress = `<progress class="quiz-progress" value="${step + 1}" max="${total}" aria-label="Прогресс квиза"></progress>`;
 
   if (step < quizSteps.length) {
-    const { title, choices, widePhotos } = quizSteps[step];
+    const { title, choices, widePhotos, illustration } = quizSteps[step];
     const options = choices.map(({ label, image, visual }, index) => `
       <label class="quiz-option">
         <input type="radio" name="answer" value="${index}" required ${quizAnswers[step] === String(index) ? 'checked' : ''}>
@@ -182,10 +183,15 @@ function showQuiz(step, direction = 'forward') {
       </label>
     `).join('');
 
+    const answers = `<fieldset class="quiz-options${widePhotos ? ' quiz-options--photos' : ''}" data-count="${choices.length}" aria-labelledby="dialog-title">${options}</fieldset>`;
+    const question = illustration
+      ? `<div class="quiz-question--illustrated">${answers}<img src="${illustration}" alt="Дом на строительном участке" width="720" height="442"></div>`
+      : answers;
+
     renderQuiz(`
       ${dialogHeading(heading, title)}
       <form data-quiz-question="${step}">
-        <fieldset class="quiz-options${widePhotos ? ' quiz-options--photos' : ''}" data-count="${choices.length}" aria-labelledby="dialog-title">${options}</fieldset>
+        ${question}
         ${progress}
         <div class="quiz-actions">${back}<button class="button" type="submit">Далее</button></div>
       </form>
@@ -245,14 +251,25 @@ const contactDialogs = {
 
 function showContactForm(type) {
   const { kicker, title, description, fields = '', button } = contactDialogs[type];
-  renderDialog(`
+  const content = `
     ${dialogHeading(kicker, title, description)}
     <form data-demo-form="${kicker}">
       ${fields}
       ${contactFields}
       <button class="button dialog-submit" type="submit">${button}</button>
     </form>
-  `);
+  `;
+  if (type !== 'tour') {
+    renderDialog(content);
+    return;
+  }
+  renderDialog(`
+    <div class="tour-dialog-layout">
+      <img class="tour-dialog-photo" src="tour-winter.webp" width="800" height="1000"
+           alt="Кирпичный дом на этапе строительства зимой">
+      <div class="tour-dialog-form">${content}</div>
+    </div>
+  `, 'tour');
 }
 
 const proposalTemplate = `
