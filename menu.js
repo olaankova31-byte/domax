@@ -5,7 +5,9 @@ const projectsBar = document.querySelector('.mobile-projects-bar');
 const companyNav = mainMenu.querySelector('.company-nav');
 const companyToggle = companyNav?.querySelector('.company-nav-toggle');
 const companyPanel = companyNav?.querySelector('.company-panel');
-const backgroundContent = document.querySelectorAll('.hero-copy, .mobile-hero-photo, .hero-tour-button, main, footer');
+const backgroundContent = document.querySelectorAll(
+  '.hero-copy, .mobile-hero-photo, .hero-tour-button, main, .productPage, .productPage__wrapper, footer',
+);
 
 function setMenuOpen(open) {
   mainMenu.classList.toggle('is-open', open);
