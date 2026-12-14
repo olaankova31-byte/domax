@@ -24,6 +24,13 @@
   font-weight: 600;
 }
 .house-intro .productPage__sliderMainItem { max-width: none; }
+.house-page .main-menu a:hover { color: inherit; }
+.house-intro .productPage__btn { transition: filter .18s, box-shadow .18s; }
+.house-intro .productPage__btn:is(:hover, :focus-visible) {
+  background: #304a6b;
+  filter: brightness(1.15);
+  box-shadow: 0 5px 16px #13294440;
+}
 
 @media (max-width: 950px) {
   .house-header { background: var(--navy); }

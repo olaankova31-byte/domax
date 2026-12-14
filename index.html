@@ -5,42 +5,33 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>ДОМАКС — строительство коттеджей в Самаре</title>
   <meta name="description" content="ДОМАКС проектирует и строит загородные дома под ключ в Самаре и Самарской области.">
-  <link rel="stylesheet" href="styles.css?v=domax-dec13">
-  <link rel="stylesheet" href="intro.css">
+  <link rel="stylesheet" href="styles.css?v=compact-project-search">
+  <link rel="stylesheet" href="intro.css?v=line-drawing">
   <script src="menu.js?v=domax-dec13b" defer></script>
   <script src="script.js?v=domax-dec13" defer></script>
 </head>
 <body class="home-page" id="top">
 <div id="loader" hidden aria-hidden="true">
   <svg viewBox="0 0 520 380">
-    <defs><pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V8" stroke="#3d55d6" stroke-width="1.2"/></pattern></defs>
     <path class="guide" style="animation-delay:0s" d="M20 300H500M96 40V340M424 40V340M260 60V320"/>
     <path class="ln d" pathLength="1" style="animation-delay:0.1s" d="M40 300H480"/>
-    <path class="hatch" style="animation-delay:0.55s" d="M80 286H440V300H80Z"/>
     <path class="ln d" pathLength="1" style="animation-delay:0.3s" d="M80 300V286H440V300"/>
-    <path class="fill wall-f" style="animation-delay:1.75s" d="M96 172H424V286H96Z"/>
-    <path class="fill roof-f" style="animation-delay:1.75s" d="M64 188 260 92 456 188Z"/>
     <path class="ln d" pathLength="1" style="animation-delay:0.5s" d="M96 286V172"/>
     <path class="ln d" pathLength="1" style="animation-delay:0.55s" d="M424 286V172"/>
     <path class="ln d" pathLength="1" style="animation-delay:0.85s" d="M64 188 260 92 456 188"/>
     <path class="ln d thin" pathLength="1" style="animation-delay:1s" d="M96 172H424"/>
-    <path class="fill roof-f" style="animation-delay:1.75s" d="M330 127V100H352V137Z"/>
     <path class="ln d" pathLength="1" style="animation-delay:1.15s" d="M330 127V100H352V137"/>
-    <path class="fill glass" style="animation-delay:1.85s" d="M128 200h70v50h-70zM322 200h70v50h-70z"/>
-    <path class="fill roof-f" style="animation-delay:1.85s" d="M232 214h56v72h-56z"/>
-    <circle class="fill glass" style="animation-delay:1.85s" cx="260" cy="150" r="12"/>
     <path class="ln d thin" pathLength="1" style="animation-delay:1.25s" d="M128 200h70v50h-70zM163 200v50"/>
     <path class="ln d thin" pathLength="1" style="animation-delay:1.32s" d="M322 200h70v50h-70zM357 200v50"/>
     <path class="ln d thin" pathLength="1" style="animation-delay:1.38s" d="M232 286V214h56v72"/>
     <circle class="ln d thin" pathLength="1" style="animation-delay:1.42s" cx="260" cy="150" r="12"/>
     <path class="dim d" pathLength="1" style="animation-delay:1.5s" d="M96 334H424M91 339l10-10M419 339l10-10M96 306V340M424 306V340"/>
     <path class="dim d" pathLength="1" style="animation-delay:1.58s" d="M476 286V92M471 291l10-10M471 97l10-10M446 92H482M446 286H482"/>
-    <path class="smoke" d="M341 92c-7-7 7-12 0-19"/>
   </svg>
   <div class="pct"><span id="pct">0</span>%</div>
   <div class="bar"><i id="pbar"></i></div>
 </div>
-<script src="intro.js"></script>
+<script src="intro.js?v=line-drawing"></script>
   <header class="hero site-header hero--home">
     <div class="hero-utility">
       <div class="hero-utility-inner">
@@ -218,7 +209,7 @@
         <form id="project-filters" aria-label="Поиск и фильтры проектов">
           <div class="project-search">
             <img src="assets/search.svg" width="22" height="22" alt="">
-            <input type="search" name="query" aria-label="Поиск по названию проекта" placeholder="Поиск по названию проекта">
+            <input type="search" name="query" aria-label="Название проекта" placeholder="Название проекта">
             <button class="button" type="submit">Найти</button>
           </div>
           <div class="project-filters">
@@ -281,7 +272,6 @@
       </div>
       <p class="projects-empty container" hidden>По выбранным параметрам проекты не найдены.</p>
       <button class="button button--muted all-projects" type="button">Смотреть все проекты</button>
-      <a class="button button--outline vinnovka-link" href="vinnovka.html">Открыть проект «Винновка»</a>
     </section>
 
     <section class="guarantee" aria-labelledby="guarantee-title">
@@ -370,30 +360,6 @@
         <div class="built-gallery" tabindex="0" aria-label="Фотографии построенных объектов">
           <img loading="lazy" src="assets/steps-house.png" width="1050" height="285" alt="Готовый дом, вид с высоты">
           <img loading="lazy" src="assets/steps-plan.png" width="1050" height="285" alt="Загородный дом и участок, вид с высоты">
-        </div>
-      </div>
-    </section>
-
-    <section class="modern container" id="modern" aria-labelledby="modern-title">
-      <div class="modern-heading">
-        <img loading="lazy" src="assets/modern-heading.png" width="100" height="112" alt="">
-        <div>
-          <h2 id="modern-title" class="section-title"><strong>Воплощаем современные дома,</strong><br> которые будут актуальны даже через 30 лет</h2>
-          <p>Будьте в тренде, живя в своём коттедже</p>
-        </div>
-      </div>
-      <div class="modern-content">
-        <img loading="lazy" class="modern-photo" src="assets/modern-house.png" width="680" height="978" alt="Современный двухэтажный коттедж">
-        <div>
-          <p class="modern-lead">Компания ДОМАКС проектирует и <strong>строит загородные дома по индивидуальным или готовым проектам.</strong> Используем лучшие материалы: <strong>кирпич, газоблок, керамоблок.</strong></p>
-          <div class="modern-details">
-            <p>Наши специалисты спроектируют удобный дом и построят его за 60 дней под ключ в Самаре и 100 км от Самары. Каждый наш проект создается профессиональными архитекторами и конструкторами с особым вниманием к деталям.</p>
-            <p><strong>Мы понимаем, что необходимо в проекте для комфортной жизни в загородном доме.</strong></p>
-            <p>Все наши проекты соответствуют последним СНиПам и градостроительным нормативам и разработаны под российский рынок строительных материалов. Все соответствует ГОСТ и СП.</p>
-            <p>Мы аккредитованы в 5 банках Сбер, Альфа, Дом.рф, ВТБ, Россельхоз.</p>
-            <p>Всегда на шаг впереди, продумываем наперед весь план. Следим за инновациями и внедряем технологичные решения.</p>
-            <p><strong>Ровные, аккуратные швы, чистая кладка — результат</strong> опыта, контроля на каждом этапе и соблюдения современных технологий. Кладка получается теплее на 20-25%, за счёт отсутствия мостиков холода. Особое внимание уделяется культуре производства: чистота и порядок поддерживаются на всех этапах строительства.</p>
-          </div>
         </div>
       </div>
     </section>
