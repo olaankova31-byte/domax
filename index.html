@@ -9,6 +9,59 @@
   <link rel="stylesheet" href="intro.css?v=line-drawing">
   <script src="menu.js?v=domax-dec13b" defer></script>
   <script src="script.js?v=domax-dec13" defer></script>
+  <style>
+    /* Project catalog */
+    #projects > .container:first-child { width: min(1870px, calc(100% - 2 * clamp(20px, 4.4vw, 90px))); }
+    #projects-title { font-size: clamp(24px, 3.05vw, 61px); line-height: 1.32; }
+    #projects .projects-heading p { margin-top: clamp(12px, 1.2vw, 24px); font-size: clamp(17px, 1.63vw, 34px); }
+    #project-filters {
+      --field-height: clamp(46px, 3.45vw, 72px);
+      --label-gap: clamp(8px, .9vw, 18px);
+      display: grid;
+      grid-template-columns: 1.18fr 1.18fr 1.16fr 1fr 1fr 1.04fr;
+      align-items: end;
+      gap: clamp(12px, 1.45vw, 30px);
+      margin-top: clamp(23px, 2.65vw, 54px);
+    }
+    #project-filters > .project-filters { display: contents; }
+    #project-filters fieldset, #project-filters label, .catalog-search { min-width: 0; grid-column: auto; }
+    #project-filters legend, #project-filters label { font-size: clamp(14px, 1.39vw, 29px); line-height: 1.2; font-weight: 700; }
+    #project-filters legend span { font-size: .88em; white-space: nowrap; }
+    .catalog-search > label { display: block; color: #204568; }
+    .catalog-search__control {
+      display: grid;
+      grid-template-columns: clamp(34px, 2.8vw, 58px) minmax(0, 1fr);
+      min-height: var(--field-height);
+      margin-top: var(--label-gap);
+      border: 1px solid #2e5b8c;
+      border-radius: 6px;
+      color: #204568;
+    }
+    .catalog-search__control:focus-within { outline: 2px solid #5e98e5; outline-offset: 3px; }
+    .catalog-search__control svg { width: 100%; height: 100%; padding-inline: 24%; border-radius: 5px 0 0 5px; background: #eaf1f8; pointer-events: none; }
+    .catalog-search input { width: 100%; min-width: 0; padding: 0 clamp(6px, .75vw, 16px); border: 0; border-radius: 0 5px 5px 0; background: #fff; outline: 0; font-size: clamp(14px, 1.14vw, 24px); }
+    .catalog-search input::placeholder { color: #204568; opacity: 1; }
+    #project-filters .filter-range { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(7px, 1.4vw, 29px); }
+    #project-filters .filter-range input, #project-filters select {
+      display: block;
+      min-height: var(--field-height);
+      margin-top: var(--label-gap);
+      padding-inline: clamp(9px, 1.3vw, 27px);
+      border-color: #d4dfe9;
+      border-radius: 6px;
+      font-size: clamp(16px, 1.18vw, 24px);
+    }
+    #project-filters .filter-range input { appearance: textfield; }
+    #project-filters input::-webkit-inner-spin-button, #project-filters input::-webkit-outer-spin-button { appearance: none; margin: 0; }
+    #project-filters select { padding-right: 32px; background-position: right 12px center; background-size: clamp(12px, 1.15vw, 23px) auto; }
+    @media (max-width: 1090px) { #project-filters { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    @media (max-width: 620px) {
+      #projects-title br { display: none; }
+      #project-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      #project-filters .catalog-search, #project-filters .project-filters > label:last-child { grid-column: 1 / -1; }
+      .catalog-search input { font-size: 16px; }
+    }
+  </style>
 </head>
 <body class="home-page" id="top">
 <div id="loader" hidden aria-hidden="true">
@@ -207,10 +260,12 @@
           <p>или выберите из готовых вариантов</p>
         </div>
         <form id="project-filters" aria-label="Поиск и фильтры проектов">
-          <div class="project-search">
-            <img src="assets/search.svg" width="22" height="22" alt="">
-            <input type="search" name="query" aria-label="Название проекта" placeholder="Название проекта">
-            <button class="button" type="submit">Найти</button>
+          <div class="catalog-search">
+            <label for="project-query">Найти проект</label>
+            <div class="catalog-search__control">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.25"/><path d="m15 15 5 5"/></svg>
+              <input id="project-query" type="search" name="query" placeholder="Введите название">
+            </div>
           </div>
           <div class="project-filters">
             <fieldset>
