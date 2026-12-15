@@ -11,6 +11,28 @@ thumbs.forEach((thumb, index) => {
   });
 });
 
+// Give every project option the same controls as the extra-services cards.
+document.querySelectorAll('.productPageExpand__accordionItem[data-slug]').forEach(card => {
+  const section = card.closest('.productPageExpand__accordion');
+  const details = card.querySelector('.js-option-more');
+  if (!section || !details) return;
+
+  section.classList.add('service-options');
+  details.textContent = 'Подробнее об услуге';
+  if (card.querySelector('.service-option-toggle')) return;
+
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'button service-option-toggle';
+  button.setAttribute('aria-pressed', 'false');
+  const icon = document.createElement('span');
+  icon.setAttribute('aria-hidden', 'true');
+  const label = document.createElement('span');
+  label.textContent = 'Добавить';
+  button.append(icon, label);
+  details.after(button);
+});
+
 document.querySelectorAll('.service-option-toggle').forEach(button => {
   const card = button.closest('.productPageExpand__accordionItem');
   const label = button.lastElementChild;
