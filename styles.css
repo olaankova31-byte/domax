@@ -1527,3 +1527,20 @@ section[id] { scroll-margin-top: 24px; }
 .house-page .service-options .productPageExpand__accordionItemBtn { margin-top: auto; }
 .house-page .service-options .productPageExpand__accordionItemTitle,
 .house-page .service-options .productPageExpand__accordionItemText { hyphens: none; overflow-wrap: anywhere; }
+
+
+/* Keep the brand caption static and ease the project CTA in both directions. */
+.site-header a.brand .desktop-brand-caption {
+  color: #fff;
+  transition: none;
+}
+.house-page .house-intro .productPage__btn {
+  transition: background-color .22s ease, color .22s ease, filter .22s ease, box-shadow .22s ease;
+}
+@media (prefers-reduced-motion: reduce) {
+  .house-page .house-intro .productPage__btn { transition: none; }
+}
+
+@media (hover: hover) {
+  .house-page .house-intro .productPage__btn:hover { box-shadow: none; }
+}
