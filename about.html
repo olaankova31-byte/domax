@@ -7,7 +7,9 @@
   <link rel="stylesheet" href="styles.css?v=header-background">
   <link rel="stylesheet" href="house.css">
   <script src="menu.js?v=domax-dec13b" defer></script>
-  <script src="script.js?v=domax-dec13" defer></script>
+  <script src="script.js?v=domax-dec23" defer></script>
+  <link rel="stylesheet" href="revision-dec23.css?v=1">
+  <script src="revision-dec23.js?v=1" defer></script>
 </head>
 <body class="about-page" id="top">
   <header class="hero site-header site-header--inner">
@@ -63,6 +65,7 @@
                 <div class="company-panel-links">
                   <a href="about.html" aria-current="page">О нас <span aria-hidden="true">↗</span></a>
                   <a href="tour.html">Экскурсия в компанию <span aria-hidden="true">↗</span></a>
+                  <a href="reviews.html">Отзывы <span aria-hidden="true">↗</span></a>
                 </div>
                 <div class="company-panel-summary">
                   <p><strong>ДОМАКС</strong> — строительная компания полного цикла. Проектируем и строим загородные дома для жизни в Самаре и области.</p>
@@ -93,12 +96,7 @@
           <h2 id="company-reviews-title">Отзывы о нас</h2>
         </div>
         <div class="company-reviews-sources">
-          <a href="https://yandex.ru/maps/org/domaks/234502009491/reviews/" target="_blank" rel="noopener">
-            <span class="company-reviews-yandex" aria-hidden="true">Я</span>Яндекс
-          </a>
-          <a href="https://vk.com/domax_samara" target="_blank" rel="noopener">
-            <img src="assets/vk-reviews.png" width="24" height="24" alt="">ВКонтакте
-          </a>
+          <a href="reviews.html"><span class="company-reviews-yandex" aria-hidden="true">Я</span>Отзывы в Яндексе <span aria-hidden="true">↗</span></a>
         </div>
       </aside>
     </div>
@@ -125,30 +123,24 @@
         </div>
       </div>
     </section>
-    <section class="about-callback" aria-labelledby="about-callback-title">
-      <div class="container about-callback-layout">
-        <div class="about-callback-heading">
-          <h2 id="about-callback-title">Заказать<br><span>обратный звонок</span></h2>
-          <p>Свяжемся с вами и обсудим детали проекта.</p>
-          <a class="about-callback-phone" href="tel:+79272900202">+7 927 29 00 202</a>
+    <section class="cost-form-section" id="cost-form" aria-labelledby="cost-form-title">
+      <div class="container">
+        <div class="cost-form-head">
+          <h2 class="cost-form-title" id="cost-form-title">Узнайте стоимость<br> вашего будущего дома</h2>
+          <p class="cost-form-lead">Мы свяжемся с вами, чтобы подробнее обсудить все детали</p>
         </div>
-        <form class="about-callback-form" data-inline-callback method="dialog">
-          <div class="about-callback-fields">
-            <label>Имя<input name="name" placeholder="Как к вам обращаться" autocomplete="name" required></label>
-            <label>Телефон<input name="phone" placeholder="+7 (___) ___-__-__" type="tel" autocomplete="tel" minlength="7" required></label>
-            <label>Электронная почта<input name="email" placeholder="Необязательно" type="email" autocomplete="email"></label>
-            <label>Место строительства
-              <select name="location">
-                <option value="">Выберите место</option>
-                <option>Самара</option>
-                <option>Самарская область</option>
-                <option>Ещё не решили</option>
-              </select>
-            </label>
+        <form class="cost-form-body" data-inline-callback method="post">
+          <div class="cost-form-fields">
+            <label class="cost-field"><span class="sr-only">Ваше имя</span><input name="name" autocomplete="name" placeholder="Ваше имя" required></label>
+            <label class="cost-field"><span class="sr-only">Ваш телефон</span><input name="phone" type="tel" autocomplete="tel" placeholder="Ваш телефон" minlength="7" required></label>
+            <label class="cost-field"><span class="sr-only">Ваш email</span><input name="email" type="email" autocomplete="email" placeholder="Ваш email" required></label>
+            <button type="submit" class="button cost-form-submit">Отправить</button>
           </div>
-          <label><input type="checkbox" name="consent" required><span>Соглашаюсь с <a href="https://domax-samara.ru/wp-content/uploads/2025/12/politica-konfidencialnosti.pdf" target="_blank" rel="noopener">обработкой персональных данных</a>.</span></label>
-          <label><input type="checkbox" name="news"><span>Хочу получать новости и специальные предложения.</span></label>
-          <button class="button button--white" type="submit">Заказать звонок</button>
+          <p class="cost-form-verification">Проверка от спама подключается на основном сайте</p>
+          <div class="cost-form-consents">
+            <label><input type="checkbox" name="consent" required><span>Соглашаюсь на <a href="https://domax-samara.ru/wp-content/uploads/2025/12/politica-konfidencialnosti.pdf" target="_blank" rel="noopener">обработку персональных данных</a></span></label>
+            <label><input type="checkbox" name="news"><span>Хочу получать новости и специальные предложения на условиях <a href="https://domax-samara.ru/wp-content/uploads/2025/12/politica-konfidencialnosti.pdf" target="_blank" rel="noopener">согласия на рассылку</a>. Отписаться можно в любой момент.</span></label>
+          </div>
           <p class="about-callback-status" role="status"></p>
         </form>
       </div>

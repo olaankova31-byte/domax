@@ -8,7 +8,7 @@
   <link rel="stylesheet" href="styles.css?v=compact-project-search">
   <link rel="stylesheet" href="intro.css?v=line-drawing">
   <script src="menu.js?v=domax-dec13b" defer></script>
-  <script src="script.js?v=domax-dec13" defer></script>
+  <script src="script.js?v=domax-dec23" defer></script>
   <style>
     /* Project catalog */
     #projects #project-filters :is(legend, label) { font-size: clamp(13px, 1.19vw, 24px); }
@@ -70,6 +70,8 @@
       .catalog-search input { font-size: 16px; }
     }
   </style>
+  <link rel="stylesheet" href="revision-dec23.css?v=1">
+  <script src="revision-dec23.js?v=1" defer></script>
 </head>
 <body class="home-page" id="top">
 <div id="loader" hidden aria-hidden="true">
@@ -146,6 +148,7 @@
                 <div class="company-panel-links">
                   <a href="about.html">О нас <span aria-hidden="true">↗</span></a>
                   <a href="tour.html">Экскурсия в компанию <span aria-hidden="true">↗</span></a>
+                  <a href="reviews.html">Отзывы <span aria-hidden="true">↗</span></a>
                 </div>
                 <div class="company-panel-summary">
                   <p><strong>ДОМАКС</strong> — строительная компания полного цикла. Проектируем и строим загородные дома для жизни в Самаре и области.</p>
@@ -314,23 +317,29 @@
 
       <p id="project-results" class="sr-only" role="status"></p>
       <div class="project-grid" id="project-grid">
-        <button type="button" class="project" data-area="112" data-price="4872000" data-material="Кирпич" data-floors="1" data-bedrooms="3" data-url="https://domax-samara.ru/house/klassnyj-dom-%e2%84%966/">
+        <button type="button" class="project" data-area="112" data-price="4872000" data-material="Кирпич" data-floors="1" data-bedrooms="3" data-url="https://domax-samara.ru/house/klassnyj-dom-%e2%84%966/" aria-label="Слобода, площадь 112 м², от 4 872 000 ₽">
           <img loading="lazy" src="assets/project-sloboda.png" width="480" height="381" alt="Слобода">
+          <span class="project-mobile-caption" aria-hidden="true"><strong>Слобода</strong><span>Площадь 112 м²</span><strong class="project-mobile-price">от 4 872 000 ₽</strong></span>
         </button>
-        <button type="button" class="project" data-area="136" data-price="6120000" data-material="Кирпич" data-floors="1" data-bedrooms="3" data-url="https://domax-samara.ru/house/yagodnoe/">
+        <button type="button" class="project" data-area="136" data-price="6120000" data-material="Кирпич" data-floors="1" data-bedrooms="3" data-url="https://domax-samara.ru/house/yagodnoe/" aria-label="Ягодное, площадь 136 м², от 6 120 000 ₽">
           <img loading="lazy" src="assets/project-yagodnoe.png" width="480" height="381" alt="Ягодное">
+          <span class="project-mobile-caption" aria-hidden="true"><strong>Ягодное</strong><span>Площадь 136 м²</span><strong class="project-mobile-price">от 6 120 000 ₽</strong></span>
         </button>
-        <button type="button" class="project" data-area="151" data-price="6719500" data-material="Кирпич" data-floors="1" data-bedrooms="3" data-url="https://domax-samara.ru/house/olhovka/">
+        <button type="button" class="project" data-area="151" data-price="6719500" data-material="Кирпич" data-floors="1" data-bedrooms="3" data-url="https://domax-samara.ru/house/olhovka/" aria-label="Ольховка, площадь 151 м², от 6 719 500 ₽">
           <img loading="lazy" src="assets/project-olhovka.png" width="480" height="381" alt="Ольховка">
+          <span class="project-mobile-caption" aria-hidden="true"><strong>Ольховка</strong><span>Площадь 151 м²</span><strong class="project-mobile-price">от 6 719 500 ₽</strong></span>
         </button>
-        <button type="button" class="project" data-area="172" data-price="7482000" data-material="Кирпич" data-floors="1" data-bedrooms="3" data-url="https://domax-samara.ru/house/klassnyj-dom-%e2%84%962/">
+        <button type="button" class="project" data-area="172" data-price="7482000" data-material="Кирпич" data-floors="1" data-bedrooms="3" data-url="https://domax-samara.ru/house/klassnyj-dom-%e2%84%962/" aria-label="Дубрава, площадь 172 м², от 7 482 000 ₽">
           <img loading="lazy" src="assets/project-dubrava.png" width="480" height="381" alt="Дубрава">
+          <span class="project-mobile-caption" aria-hidden="true"><strong>Дубрава</strong><span>Площадь 172 м²</span><strong class="project-mobile-price">от 7 482 000 ₽</strong></span>
         </button>
-        <button type="button" class="project" data-area="202" data-price="7676000" data-material="Кирпич" data-floors="2" data-bedrooms="3" data-url="https://domax-samara.ru/house/kozelki/">
+        <button type="button" class="project" data-area="202" data-price="7676000" data-material="Кирпич" data-floors="2" data-bedrooms="3" data-url="https://domax-samara.ru/house/kozelki/" aria-label="Козелки, площадь 202 м², от 7 676 000 ₽">
           <img loading="lazy" src="assets/project-kozelki.png" width="480" height="381" alt="Козелки">
+          <span class="project-mobile-caption" aria-hidden="true"><strong>Козелки</strong><span>Площадь 202 м²</span><strong class="project-mobile-price">от 7 676 000 ₽</strong></span>
         </button>
-        <button type="button" class="project" data-area="218" data-price="8284000" data-material="Кирпич" data-floors="2" data-bedrooms="4" data-url="https://domax-samara.ru/house/osinki/">
+        <button type="button" class="project" data-area="218" data-price="8284000" data-material="Кирпич" data-floors="2" data-bedrooms="4" data-url="https://domax-samara.ru/house/osinki/" aria-label="Осинки, площадь 218 м², от 8 284 000 ₽">
           <img loading="lazy" src="assets/project-osinki.png" width="480" height="381" alt="Осинки">
+          <span class="project-mobile-caption" aria-hidden="true"><strong>Осинки</strong><span>Площадь 218 м²</span><strong class="project-mobile-price">от 8 284 000 ₽</strong></span>
         </button>
       </div>
       <p class="projects-empty container" hidden>По выбранным параметрам проекты не найдены.</p>

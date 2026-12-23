@@ -1,0 +1,63 @@
+/* Reviews, enquiry form and accessible mobile catalogue — Dec 23. */
+.about-content:has(.cost-form-section){padding-bottom:0}
+.reviews-breadcrumbs{display:flex;flex-wrap:wrap;gap:8px;color:#506279;font-size:14px;margin-bottom:clamp(20px,3vw,34px)}
+.reviews-breadcrumbs a:hover{text-decoration:underline}
+.reviews-intro>p{max-width:760px;margin-top:18px;color:#506279;font-size:clamp(16px,1.35vw,19px);line-height:1.55}
+.reviews-widget{width:100%;max-width:760px;margin:clamp(25px,4vw,48px) auto 0}
+.reviews-widget iframe{height:760px;display:block;width:100%;border:1px solid #e6e6e6;border-radius:8px;background:#fff}
+.reviews-widget>a{display:block;text-align:center;text-decoration:underline;margin-top:10px;color:#506279;font-size:14px}
+.cost-form-section{margin-top:clamp(40px,7vw,80px);padding:clamp(36px,5vw,65px) 0;background:#eff1f6}
+.cost-form-head{display:flex;justify-content:space-between;align-items:flex-start;gap:48px}
+.cost-form-title{font-size:clamp(26px,3.3vw,44px);font-weight:400;line-height:1.4;letter-spacing:-.025em;text-transform:uppercase;color:#1e3859}
+.cost-form-lead{width:228px;flex-shrink:0;font-size:18px;line-height:1.45;color:#506279}
+.cost-form-body{margin-top:35px}
+.cost-form-fields{display:grid;grid-template-columns:repeat(3,minmax(0,1.37fr)) minmax(0,1fr);gap:12px}
+.cost-field{min-width:0}
+.cost-field input{width:100%;height:60px;border:1px solid #c4d0dc;border-radius:4px;padding:0 16px;background:#fff;color:#1e3859;font-size:16px}
+.cost-field input::placeholder{color:#506279;opacity:1}
+.cost-form-submit{width:100%;height:60px;background:#1e3859;color:white;font-size:18px;font-weight:600}
+.cost-form-consents{display:grid;gap:10px;margin-top:clamp(32px,7.5vw,100px);color:#506279;font-size:14px}
+.cost-form-consents label{display:flex;gap:9px;align-items:flex-start}
+.cost-form-consents input{flex:0 0 20px;width:20px;height:20px;margin:0;accent-color:#1e3859}
+.cost-form-consents a{text-decoration:underline}
+.cost-form-body .about-callback-status:not(:empty){margin-top:18px;color:#1e3859}
+.domax-privacy-notice{display:flex;gap:20px;align-items:center;position:fixed;z-index:60;bottom:15px;left:50%;transform:translateX(-50%);width:min(1020px,calc(100% - 32px));padding:16px clamp(16px,3vw,40px);background:#fff;border:2px solid #1e3859;border-radius:8px;box-shadow:0 4px 18px #0001;color:#1e3859;font-size:14px;line-height:1.5}
+.domax-privacy-notice a{text-decoration:underline}
+.domax-privacy-notice .button{flex-shrink:0;min-height:44px}
+body.mobile-menu-open .domax-privacy-notice,body:has(dialog:modal) .domax-privacy-notice{display:none}
+@media(min-width:621px){.project-mobile-caption{display:none}}
+@media(max-width:900px){.cost-form-fields{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){
+  .cost-form-head{display:block}
+  .cost-form-title br{display:none}
+  .cost-form-lead{width:auto;margin-top:14px;font-size:16px}
+  .cost-form-body{margin-top:22px}
+  .cost-form-fields{grid-template-columns:1fr}
+  .cost-form-consents{margin-top:24px}
+  .reviews-widget{width:100%;margin-top:25px}
+  .reviews-widget iframe{height:650px}
+  .domax-privacy-notice{bottom:12px;flex-direction:column;align-items:stretch;gap:10px;font-size:13px;padding:13px;max-width:430px}
+  .domax-privacy-notice .button{width:100%}
+  /* Actual WordPress catalogue selector; kept here for developer handoff. */
+  .catalog__item .catalog__itemText{color:#fff!important;opacity:1!important;font-weight:600!important;text-shadow:0 1px 5px #000,0 1px 12px #000}
+  .catalog__item .catalog__itemContent{background:linear-gradient(0deg,rgba(0,0,0,.7),rgba(0,0,0,.24) 77%,transparent);color:#fff}
+}
+@media(max-width:339px){.reviews-widget iframe{width:300px;max-width:100%}}
+
+@media(max-width:620px){
+  .project-grid{grid-template-columns:1fr;gap:0}
+  .project{aspect-ratio:480 / 381;isolation:isolate;text-align:left}
+  .project-mobile-caption{position:absolute;inset:auto 0 0;display:grid;gap:4px;padding:clamp(16px,5.5vw,25px);padding-top:45px;color:#fff;background:linear-gradient(0deg,#000d 0%,#000a 48%,transparent 100%);pointer-events:none}
+  .project-mobile-caption>strong{font-size:clamp(20px,5.5vw,26px);font-weight:600;line-height:1.15}
+  .project-mobile-caption>span{font-size:clamp(16px,4vw,20px);color:#fff;font-weight:600;line-height:1.35;text-shadow:0 1px 3px #000}
+  .project-mobile-caption>.project-mobile-price{font-size:clamp(20px,6vw,30px)}
+}
+@media(max-width:339px){.reviews-widget{width:calc(100vw - 20px);margin-inline:calc((100% - (100vw - 20px)) / 2)}}
+
+/* Match the approved shared enquiry block, including its mobile treatment. */
+.cost-form-section>.container{width:min(1340px,calc(100% - 2 * var(--gutter)))}
+.reviews-widget{max-width:700px;margin-left:0;margin-right:auto}
+.cost-form-verification{display:flex;align-items:center;justify-content:center;text-align:center;min-height:70px;width:min(304px,100%);margin:18px auto 0;padding:12px;border:1px solid #c4d0dc;border-radius:4px;color:#506279;background:#f8fafc;font-size:13px;line-height:1.35}
+.cost-form-consents{margin-top:20px}
+@media(max-width:620px){.cost-form-verification{min-height:60px;margin-top:16px}.cost-form-consents{margin-top:20px}}
+@media(max-width:339px){.reviews-widget{margin-left:calc((100% - (100vw - 20px)) / 2)}}
