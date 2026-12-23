@@ -65,3 +65,4 @@ body.mobile-menu-open .domax-privacy-notice,body:has(dialog:modal) .domax-privac
 @media(max-width:620px){.cost-form-verification{min-height:60px;margin-top:16px}.cost-form-consents{margin-top:20px}}
 @media(max-width:339px){.reviews-widget{margin-left:calc((100% - (100vw - 20px)) / 2)}}
 .social-icons a[href="https://web.max.ru/680062458"]{padding:0;background:radial-gradient(circle at top right,#00e4d2,#1466ff 48%,#a207e6)}
+.footer-legal-links{display:flex;flex-wrap:wrap;gap:6px 24px}.footer-legal-links a,.dialog-check a,.form-policy-link a{text-decoration:underline;text-underline-offset:2px}.form-policy-link{color:#506279;font-size:12px;line-height:1.45;margin:4px 0 10px 24px}.cost-form-consents .form-policy-link{margin:0 0 0 24px}@media(max-width:620px){.footer-legal-links{flex-direction:column;gap:6px}}

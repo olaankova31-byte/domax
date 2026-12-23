@@ -6,7 +6,7 @@
   const notice=document.createElement('aside');
   notice.className='domax-privacy-notice';
   notice.setAttribute('aria-label','Политика конфиденциальности');
-  notice.innerHTML='<p>Информация об использовании файлов cookie и обработке персональных данных доступна в <a href="https://domax-samara.ru/wp-content/uploads/2025/12/politica-konfidencialnosti.pdf" target="_blank" rel="noopener">Политике конфиденциальности</a>.</p><button class="button" type="button">Понятно</button>';
+  notice.innerHTML='<p>Информация об использовании файлов cookie и обработке персональных данных доступна в <a href="privacy-policy.html" target="_blank" rel="noopener">Политике конфиденциальности</a>.</p><button class="button" type="button">Понятно</button>';
   document.body.append(notice);
   document.body.classList.add('has-cookie-notice');
   notice.querySelector('button').addEventListener('click',()=>{

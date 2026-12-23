@@ -130,8 +130,9 @@ const contactFields = `
   </div>
   <label class="dialog-check">
     <input type="checkbox" name="consent" required>
-    Согласие на обработку персональных данных
+    <span><a href="consent.html" target="_blank" rel="noopener">Согласие на обработку персональных данных</a></span>
   </label>
+  <p class="form-policy-link"><a href="privacy-policy.html" target="_blank" rel="noopener">Политика конфиденциальности</a></p>
 `;
 
 function dialogHeading(kicker, title, description = '') {
@@ -294,11 +295,9 @@ const proposalTemplate = `
       </div>
       <div class="proposal-consents">
         <label><input type="checkbox" name="consent" required>
-          <span>Я даю <a href="https://domax-samara.ru/wp-content/uploads/2025/12/politica-konfidencialnosti.pdf" target="_blank" rel="noopener">согласие на обработку персональных данных</a>. *</span>
+          <span>Я даю <a href="consent.html" target="_blank" rel="noopener">согласие на обработку персональных данных</a>. *</span>
         </label>
-        <label><input type="checkbox" name="news">
-          <span>Я согласен получать новости и специальные предложения (необязательно).</span>
-        </label>
+        <p class="form-policy-link"><a href="privacy-policy.html" target="_blank" rel="noopener">Политика конфиденциальности</a></p>
       </div>
       <div class="proposal-actions">
         <button class="button" type="submit">Запросить предложение</button>
