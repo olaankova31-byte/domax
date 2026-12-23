@@ -74,3 +74,12 @@ body.has-cookie-notice:not(.mobile-menu-open):not(:has(dialog:modal)) .quiz-invi
 .social-icons a[href="https://web.max.ru/680062458"]{padding:0;background:radial-gradient(circle at top right,#00e4d2,#1466ff 48%,#a207e6)}
 .footer-legal-links{display:flex;flex-wrap:wrap;gap:6px 24px}.footer-legal-links a,.dialog-check a,.form-policy-link a{text-decoration:underline;text-underline-offset:2px}.form-policy-link{color:#506279;font-size:12px;line-height:1.45;margin:4px 0 10px 24px}.cost-form-consents .form-policy-link{margin:0 0 0 24px}@media(max-width:620px){.footer-legal-links{flex-direction:column;gap:6px}}
 .footer .footer-legal-links{display:flex;flex-direction:column;flex-wrap:nowrap;align-items:flex-start;gap:7px;font-size:15px;line-height:1.45;min-width:0}.footer .footer-legal-links a{overflow-wrap:normal}@media(max-width:620px){.footer .footer-legal-links{font-size:13px;gap:6px}}
+/* Separate contacts page and white-link navigation hover: Dec 23. */
+.site-header .main-menu > a:is(:hover,:focus-visible),.footer .footer-navigation nav > a:is(:hover,:focus-visible){color:#fff;background-color:transparent;text-decoration:underline;text-decoration-color:#fff;text-underline-offset:4px}
+.contacts-page .contacts{padding-bottom:0}
+.contacts-page .contacts .section-title::after{width:100%}
+.contacts-page .contacts-office-heading{margin-top:24px;color:var(--navy);font-size:clamp(23px,2.4vw,36px);line-height:1.2;font-weight:600}
+.contacts-page .contacts-subtitle{font-size:clamp(16px,1.7vw,23px);text-transform:none;line-height:1.5}
+.contacts-page .contacts-content{margin-top:32px}
+@media(min-width:621px){.contacts-page .map{right:0;width:auto}}
+@media(max-width:620px){.contacts-page .contacts-office-heading{margin-top:18px}.contacts-page .contacts-content{margin-top:22px}.contacts-page .contact-email{overflow-wrap:anywhere}}
