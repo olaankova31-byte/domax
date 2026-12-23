@@ -370,11 +370,6 @@ document.addEventListener('click', event => {
     quizAnswers.length = 0;
     quizContact = {};
     showQuiz(0, 'start');
-  } else if (type === 'max') {
-    renderDialog(`
-      ${dialogHeading('КОНТАКТЫ', 'Связаться в MAX', 'Номер телефона компании')}
-      <p class="dialog-description">+7 927 29 00 202</p><p class="dialog-description">Прямая ссылка MAX пока не подтверждена.</p><a class="button dialog-return" href="https://t.me/+79272900202" target="_blank" rel="noopener">Написать в Telegram</a>
-    `);
   } else if (type in contactDialogs) {
     showContactForm(type);
   }

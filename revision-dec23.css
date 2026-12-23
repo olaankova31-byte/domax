@@ -64,3 +64,4 @@ body.mobile-menu-open .domax-privacy-notice,body:has(dialog:modal) .domax-privac
 .cost-form-consents{margin-top:20px}
 @media(max-width:620px){.cost-form-verification{min-height:60px;margin-top:16px}.cost-form-consents{margin-top:20px}}
 @media(max-width:339px){.reviews-widget{margin-left:calc((100% - (100vw - 20px)) / 2)}}
+.social-icons a[href="https://web.max.ru/680062458"]{padding:0;background:radial-gradient(circle at top right,#00e4d2,#1466ff 48%,#a207e6)}
