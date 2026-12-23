@@ -21,10 +21,12 @@
 .cost-form-consents input{flex:0 0 20px;width:20px;height:20px;margin:0;accent-color:#1e3859}
 .cost-form-consents a{text-decoration:underline}
 .cost-form-body .about-callback-status:not(:empty){margin-top:18px;color:#1e3859}
-.domax-privacy-notice{display:flex;gap:20px;align-items:center;position:fixed;z-index:60;bottom:15px;left:50%;transform:translateX(-50%);width:min(1020px,calc(100% - 32px));padding:16px clamp(16px,3vw,40px);background:#fff;border:2px solid #1e3859;border-radius:8px;box-shadow:0 4px 18px #0001;color:#1e3859;font-size:14px;line-height:1.5}
+.domax-privacy-notice{display:flex;gap:22px;align-items:center;position:fixed;z-index:60;bottom:24px;left:clamp(16px,2.128vw,40px);right:auto;width:min(750px,calc(50vw - 120px));padding:14px 18px;background:#fff;border:1px solid #d4dee7;border-radius:8px;box-shadow:0 6px 24px #141e3533;color:#1e3859;font-size:14px;line-height:1.55}
+.domax-privacy-notice p{flex:1;min-width:0}
 .domax-privacy-notice a{text-decoration:underline}
-.domax-privacy-notice .button{flex-shrink:0;min-height:44px}
+.domax-privacy-notice .button{flex-shrink:0;min-height:44px;min-width:118px;border-radius:4px;padding:10px 24px}
 body.mobile-menu-open .domax-privacy-notice,body:has(dialog:modal) .domax-privacy-notice{display:none}
+@media (min-width:621px) and (max-width:1150px){.domax-privacy-notice{flex-direction:column;align-items:stretch;gap:10px;padding:13px;font-size:13px}.domax-privacy-notice .button{align-self:flex-end}}
 @media(min-width:621px){.project-mobile-caption{display:none}}
 @media(max-width:900px){.cost-form-fields{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:620px){
@@ -36,8 +38,9 @@ body.mobile-menu-open .domax-privacy-notice,body:has(dialog:modal) .domax-privac
   .cost-form-consents{margin-top:24px}
   .reviews-widget{width:100%;margin-top:25px}
   .reviews-widget iframe{height:650px}
-  .domax-privacy-notice{bottom:12px;flex-direction:column;align-items:stretch;gap:10px;font-size:13px;padding:13px;max-width:430px}
+  .domax-privacy-notice{bottom:calc(var(--mobile-projects-height,0px) + 12px);left:50%;transform:translateX(-50%);width:min(430px,calc(100vw - 32px));flex-direction:column;align-items:stretch;gap:10px;font-size:13px;padding:13px;max-width:430px}
   .domax-privacy-notice .button{width:100%}
+  body.has-cookie-notice .quiz-invite{visibility:hidden!important;pointer-events:none}
   /* Actual WordPress catalogue selector; kept here for developer handoff. */
   .catalog__item .catalog__itemText{color:#fff!important;opacity:1!important;font-size:16px!important;font-weight:400!important;line-height:1.35;text-shadow:0 1px 5px #000,0 1px 12px #000}
   .catalog__item .catalog__itemContent{background:linear-gradient(0deg,rgba(0,0,0,.7),rgba(0,0,0,.24) 77%,transparent);color:#fff}
